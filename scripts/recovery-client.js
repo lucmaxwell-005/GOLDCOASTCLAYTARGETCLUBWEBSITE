@@ -1,0 +1,65 @@
+/* Preserve the existing search UI using the recovered public page content. */
+(() => {
+  'use strict';
+  const query = new URLSearchParams(location.search);
+  if (query.has('s') && location.pathname !== '/search/') {
+    location.replace('/search/?s=' + encodeURIComponent(query.get('s')));
+    return;
+  }
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (new URL(form.action, location.href).pathname.endsWith('/wp-comments-post.php')) {
+      event.preventDefault();event.stopImmediatePropagation();
+      let notice=form.querySelector('[data-recovery-comment-status]');
+      if (!notice) {
+        notice=document.createElement('p');notice.dataset.recoveryCommentStatus='';
+        notice.setAttribute('role','status');form.prepend(notice);
+      }
+      notice.textContent='New comments require the original WordPress service and are unavailable in this recovered copy. Existing published comments remain readable.';
+      return;
+    }
+    const field = form.querySelector('input[name="s"]');
+    if (!field) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    location.assign('/search/?s=' + encodeURIComponent(field.value));
+  }, true);
+  // Enfold's incremental search calls PHP; full searches above work locally.
+  document.addEventListener('keyup', event => {
+    if (event.target.matches('input[name="s"]')) event.stopImmediatePropagation();
+  }, true);
+  if (query.has('page_id') || query.has('p')) {
+    const main = document.querySelector('main');
+    if (main) {
+      const note = document.createElement('p');
+      note.setAttribute('role', 'status');
+      note.textContent = 'This legacy page link was unavailable on the original website. Please use the navigation menu.';
+      main.prepend(note);
+    }
+  }
+  const results = document.getElementById('search-results');
+  if (!results) return;
+  const value = (query.get('s') || '').trim().slice(0,200);
+  const status = document.getElementById('search-status');
+  if (!value) return;
+  status.textContent = 'Searching…';
+  fetch('/assets/search-index.json').then(r => {
+    if (!r.ok) throw new Error('Search index unavailable');
+    return r.json();
+  }).then(pages => {
+    const words = value.toLocaleLowerCase('en-AU').split(/\s+/).filter(Boolean);
+    const matches = pages.filter(p => words.every(w => (p.title+' '+p.text).toLocaleLowerCase('en-AU').includes(w)));
+    status.textContent = matches.length + ' results for “' + value + '”';
+    for (const page of matches) {
+      const article=document.createElement('article');
+      const heading=document.createElement('h2');
+      const link=document.createElement('a');
+      link.href=page.url;link.textContent=page.title;heading.append(link);
+      const excerpt=document.createElement('p');
+      const index=Math.max(0,page.text.toLocaleLowerCase('en-AU').indexOf(words[0])-80);
+      excerpt.textContent=(index?'…':'')+page.text.slice(index,index+260)+'…';
+      article.append(heading,excerpt);results.append(article);
+    }
+  }).catch(() => { status.textContent='Search is temporarily unavailable. Please use the navigation menu.'; });
+})();

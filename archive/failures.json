@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/plugins/wp-simple-firewall/assets/dist/shield-login_guard.bundle.js",
+    "status": 503,
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/plugins/wp-simple-firewall/assets/dist/shield-notbot.bundle.js",
+    "status": 503,
+    "error": "HTTP Error 503: Service Unavailable"
+  }
+]

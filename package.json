@@ -1,0 +1,12 @@
+{
+  "name": "gold-coast-clay-target-club-preservation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authorised preservation of the existing Gold Coast Clay Target Club public website",
+  "scripts": {
+    "recover": "python scripts/recover.py",
+    "build": "python scripts/prepare.py",
+    "check": "python scripts/verify.py",
+    "preview": "python scripts/serve.py"
+  }
+}

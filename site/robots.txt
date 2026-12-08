@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: /wp-sitemap.xml
+
+# SHIELD::START
+# ------------------------
+User-agent: *
+Disallow: /icwp-wpsf-link-cheese/
+# ------------------------
+# SHIELD::END

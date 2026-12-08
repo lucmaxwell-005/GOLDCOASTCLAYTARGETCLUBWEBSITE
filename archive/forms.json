@@ -1,0 +1,77 @@
+[
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-post/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-small-gallery/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/a-nice-entry/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/entry-with-audio/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/entry-with-post-format-video/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/entry-without-preview-image/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/hello-world/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  },
+  {
+    "page": "https://www.goldcoastclaytargetclub.com/this-is-a-post-with-post-type-link/",
+    "action": "https://www.goldcoastclaytargetclub.com/wp-comments-post.php",
+    "method": "post"
+  }
+]
