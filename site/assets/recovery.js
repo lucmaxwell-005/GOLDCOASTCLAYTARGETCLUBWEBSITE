@@ -30,7 +30,7 @@
     if (event.target.matches('input[name="s"]')) event.stopImmediatePropagation();
   }, true);
   if (query.has('page_id') || query.has('p')) {
-    const main = document.querySelector('main');
+    const main = document.querySelector('main, #main');
     if (main) {
       const note = document.createElement('p');
       note.setAttribute('role', 'status');
