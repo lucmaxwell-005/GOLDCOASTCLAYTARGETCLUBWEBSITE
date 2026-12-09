@@ -1,3 +1,11 @@
+# Codex verification — 9 December 2026
+
+See [PRESERVATION_REVIEW.md](PRESERVATION_REVIEW.md) for the independent review
+of Claude's commits, three preservation fixes, eight regression tests, the
+54-page browser smoke check, the external Facebook error and remaining limits.
+The corrected build passes 4,552 checks with zero errors and ten documented
+warnings. No new content was recovered, merged or deployed during this pass.
+
 # Follow-up validation — 9 December 2026 (claude/preservation-follow-up)
 
 Started from main at 4f168011eaaba9de6d331c00749862fc58124acf. The existing build

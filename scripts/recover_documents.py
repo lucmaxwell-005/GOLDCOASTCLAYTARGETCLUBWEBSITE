@@ -13,9 +13,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import time
 from urllib.error import HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
 from recover import ROOT, ARCHIVE, ASSET_EXT, normal, internal, local_path, write_json
 
@@ -33,38 +34,58 @@ def valid(url, ctype, body):
 
 def get(url, timeout=90):
     with urlopen(Request(url, headers=UA), timeout=timeout) as r:
-        return r.status, r.headers.get('Content-Type', ''), r.read()
+        return r.status, r.headers.get('Content-Type', ''), r.read(), r.url
+
+
+def destination(url, ctype=''):
+    """Reject ambiguous Windows paths and keep all writes inside the site root."""
+    decoded = unquote(urlsplit(url).path)
+    if '\\' in decoded or any(part in ('.', '..') for part in decoded.split('/')):
+        raise ValueError('unsafe recovery URL path')
+    path = local_path(url, ctype)
+    site = (ROOT / 'site').resolve()
+    target = (site / path).resolve()
+    if not target.is_relative_to(site):
+        raise ValueError('recovery destination escapes site directory')
+    return path, target
 
 
 def from_origin(url):
     try:
-        status, ctype, body = get(url)
+        status, ctype, body, final_url = get(url)
     except HTTPError as e:
         return None, f'origin HTTP {e.code}'
     except Exception as e:  # network failures are reported, not retried
         return None, f'origin error: {e}'
     if status == 200 and valid(url, ctype, body):
-        return {'status': 200, 'content_type': ctype, 'data': body, 'provenance': 'origin',
-                'retrieved_from': url}, None
+        # final_url remains the deployable source route used by recover.py's cache.
+        # response_url records redirects without moving the recovered file's route.
+        return {'status': 200, 'content_type': ctype, 'data': body,
+                'provenance': 'origin' if final_url == url else 'origin_redirect',
+                'final_url': url, 'response_url': final_url, 'retrieved_from': final_url}, None
     return None, f'origin returned HTTP {status} without a valid file'
 
 
 def from_archive(url):
     cdx = ('https://web.archive.org/cdx/search/cdx?url=' + quote(url, safe='') +
            '&output=json&filter=statuscode:200&fl=timestamp,mimetype')
-    _, _, index = get(cdx, timeout=120)
+    _, _, index, _ = get(cdx, timeout=120)
     rows = json.loads(index or b'[]')[1:]
     if not rows:
         return None, 'no HTTP 200 archive capture listed'
     timestamp = rows[-1][0]
     time.sleep(GAP_SECONDS)
     replay = f'https://web.archive.org/web/{timestamp}id_/{url}'
-    _, ctype, body = get(replay, timeout=180)
+    _, ctype, body, final_url = get(replay, timeout=180)
     if not valid(url, ctype, body):
         return None, f'archive capture {timestamp} is not a valid file'
+    response = urlsplit(final_url)
+    actual = re.search(r'/web/(\d{14})(?:id_)?/', response.path) if response.hostname == 'web.archive.org' else None
     return {'status': 200, 'content_type': ctype, 'data': body,
-            'provenance': 'internet_archive', 'archive_timestamp': timestamp,
-            'retrieved_from': replay}, None
+            'provenance': 'internet_archive',
+            'requested_archive_timestamp': timestamp,
+            'archive_timestamp': actual.group(1) if actual else timestamp if final_url == replay else None,
+            'final_url': url, 'response_url': final_url, 'retrieved_from': final_url}, None
 
 
 def main():
@@ -85,6 +106,11 @@ def main():
         if url in existing:
             report.append({'url': url, 'status': 'skipped', 'reason': 'already preserved'})
             continue
+        try:
+            destination(url)
+        except ValueError as e:
+            report.append({'url': url, 'status': 'skipped', 'reason': str(e)})
+            continue
         result, origin_note = from_origin(url)
         archive_note = None
         if not result:
@@ -99,8 +125,7 @@ def main():
             time.sleep(GAP_SECONDS)
             continue
         data = result.pop('data')
-        path = local_path(url, result['content_type'])
-        target = ROOT / 'site' / path
+        path, target = destination(url, result['content_type'])
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         record = {'url': url, 'final_url': url, **result, 'path': path.as_posix(), 'bytes': len(data),

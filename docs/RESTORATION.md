@@ -62,6 +62,16 @@ marker image (`marker3.png`, referenced by its original map configuration) was
 recovered the same way. `recover_archived.py` now appends to its log rather
 than replacing earlier provenance entries.
 
+Targeted document recovery rejects decoded backslashes and dot path segments
+before requesting a URL, and checks that the resolved destination stays inside
+`site/` before writing. New records retain `final_url` as the source route for
+compatibility with the crawler's cache. `response_url` and `retrieved_from`
+record the actual HTTP response URL after redirects; an origin redirect is
+labelled `origin_redirect`. Archive recovery separately records the requested
+capture timestamp and the timestamp observed in the final replay URL. An
+unrecognised redirected replay has a null actual timestamp. Existing capture
+records are unchanged; these fields apply to future targeted recoveries.
+
 The sitemap index lists eight sub-sitemaps and an XSL stylesheet. None was
 captured before the rate limit and none is in the Internet Archive. They are
 recorded in the inventory as unavailable rather than regenerated; verification

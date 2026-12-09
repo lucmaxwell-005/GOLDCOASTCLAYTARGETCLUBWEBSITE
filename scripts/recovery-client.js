@@ -43,6 +43,15 @@
       return encoded ? encodeURIComponent(target) : target;
     });
   }
+  // Preparation localises mail share bodies; recipients need an absolute URL.
+  for (const link of document.querySelectorAll('.av-share-box a[href^="mailto:"], .av-social-sharing-box a[href^="mailto:"]')) {
+    link.href = link.getAttribute('href').replace(/([?&]body=)([^&]*)/i, (match, prefix, encodedBody) => {
+      let body;
+      try { body = decodeURIComponent(encodedBody); } catch { return match; }
+      if (!body.startsWith('/') || body.startsWith('//')) return match;
+      return prefix + encodeURIComponent(new URL(body, location.origin).href);
+    });
+  }
   if (query.has('page_id') || query.has('p')) {
     const main = document.querySelector('main, #main');
     if (main) {
