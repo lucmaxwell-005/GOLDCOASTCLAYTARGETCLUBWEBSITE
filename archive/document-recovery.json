@@ -1,0 +1,62 @@
+[
+  {
+    "run_at_utc": "2026-12-09T01:15:32Z",
+    "note": "Linked from archived /newsletter/ captures 20240221130754, 20240803234102 and 20250810171132 (superseded issues; not linked by the current page).",
+    "results": [
+      {
+        "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/01/January2024Newsletter.pdf",
+        "status": "recovered",
+        "provenance": "origin",
+        "archive_timestamp": null,
+        "sha256": "cc8870b03928b0514ab57a209632965826a2a73bbfede18e96816566f641ef2e"
+      },
+      {
+        "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/08/GCCTC_July.pdf",
+        "status": "recovered",
+        "provenance": "origin",
+        "archive_timestamp": null,
+        "sha256": "28506b0f92b01879660772f2e3518e6ec507d3626bfe06e94de22d6f4ed9f5c0"
+      },
+      {
+        "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2025/03/March2025Newsletter.pdf",
+        "status": "recovered",
+        "provenance": "origin",
+        "archive_timestamp": null,
+        "sha256": "9dede894ab742a803e1b9b0b45af2a30c0ac5332622fec527ca82feb790a34bc"
+      }
+    ]
+  },
+  {
+    "run_at_utc": "2026-12-09T01:16:00Z",
+    "note": "Public upload listed in the Internet Archive CDX index (wp-content/uploads/2023/12/, captured 20240718); 2024 forms superseded by the 2026 forms linked today.",
+    "results": [
+      {
+        "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/NewGCCTC2024.pdf",
+        "status": "recovered",
+        "provenance": "origin",
+        "archive_timestamp": null,
+        "sha256": "6341b90fe80a5325c30146f6f7ef32135152e435e4559a185ddfcbb7b6d8108a"
+      },
+      {
+        "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/RenewalGCCTC2024.pdf",
+        "status": "recovered",
+        "provenance": "origin",
+        "archive_timestamp": null,
+        "sha256": "2b56a291efc3230dc8fc5f13e1c9d6b6dfad500f735a142bd1f85f2d787cb543"
+      }
+    ]
+  },
+  {
+    "run_at_utc": "2026-12-09T01:18:19Z",
+    "note": "Map marker icon referenced by Contact's original Enfold Google Map configuration (av_google_map marker icon).",
+    "results": [
+      {
+        "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2015/10/marker3.png",
+        "status": "recovered",
+        "provenance": "origin",
+        "archive_timestamp": null,
+        "sha256": "bb14bbbe4eb15026e4f73bc415f6dbfa8523b29900ba4ab632f23b6ce4293e85"
+      }
+    ]
+  }
+]

@@ -31,6 +31,9 @@ def main():
             if r.get('status')==200 and 'text/html' in r.get('content_type',''):
                 p=Discovery(r['final_url']);p.feed((ROOT/r['original_path']).read_text(encoding='utf-8',errors='replace'))
                 candidates.extend(u for u in p.links if Path(urlsplit(u).path).suffix.lower() not in ASSET_EXT)
+    # Earlier runs are provenance evidence; append this run rather than replace them.
+    log=ARCHIVE/'archive-recovery.json'
+    earlier=json.loads(log.read_text(encoding='utf-8')) if log.exists() else []
     results=[]
     for source in dict.fromkeys(candidates):
         source=normal(source)
@@ -39,7 +42,7 @@ def main():
         try:
             data,_=get(query);info=json.loads(data)
             snapshot=info.get('archived_snapshots',{}).get('closest')
-            if not snapshot or not snapshot.get('available'):
+            if not snapshot or not snapshot.get('available') or str(snapshot.get('status','200'))!='200':
                 # Availability can miss captures that the public CDX index lists.
                 cdx='https://web.archive.org/cdx/search/cdx?url='+quote(source,safe='')+'&output=json&filter=statuscode:200&limit=-1&fl=timestamp,original,mimetype'
                 index,_=get(cdx);rows=json.loads(index)
@@ -54,15 +57,15 @@ def main():
                 raise RuntimeError('Snapshot is an access-restriction page')
             path=local_path(source,ct);orig=Path('archive/original')/path
             dest=ROOT/orig;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(body)
-            record={'url':source,'final_url':source,'status':200,'content_type':ct,'path':path.as_posix(),'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest(),'original_path':orig.as_posix(),'provenance':'internet_archive','archive_timestamp':timestamp,'retrieved_from':archived}
+            record={'url':source,'final_url':source,'status':200,'content_type':ct,'path':path.as_posix(),'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest(),'original_path':orig.as_posix(),'provenance':'internet_archive','archive_timestamp':timestamp,'retrieved_from':archived,'retrieved_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
             records=[r for r in records if r['url']!=source]+[record]
             write_json(ARCHIVE/'inventory.json',records);existing.add(source)
             results.append({'source':source,'status':'recovered','archive_timestamp':timestamp,'retrieved_from':archived})
             print('Recovered',source,'from',timestamp,flush=True)
         except Exception as e:
             results.append({'source':source,'status':'failed','error':str(e)});print('Archive failed:',source,str(e),flush=True)
-        write_json(ARCHIVE/'archive-recovery.json',results)
+        write_json(log,earlier+results)
         time.sleep(2)
-    write_json(ARCHIVE/'archive-recovery.json',results)
+    write_json(log,earlier+results)
 
 if __name__=='__main__':main()

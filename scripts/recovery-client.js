@@ -29,6 +29,19 @@
   document.addEventListener('keyup', event => {
     if (event.target.matches('input[name="s"]')) event.stopImmediatePropagation();
   }, true);
+  // Share buttons embed the old domain (plain or URI-encoded) as the shared
+  // page or image. Point them at the domain serving this copy, which may differ
+  // once the old domain changes ownership; WordPress ?p= shortlinks mean this page.
+  const oldOrigin = /https?(?::\/\/|%3A%2F%2F)(?:www\.)?goldcoastclaytargetclub\.com((?:\/|%2F)[^&"\s]*)?/gi;
+  for (const link of document.querySelectorAll('a[href*="goldcoastclaytargetclub.com"]')) {
+    if (!link.closest('.av-share-box, .av-social-sharing-box')) continue;
+    link.href = link.href.replace(oldOrigin, (match, path = '/') => {
+      const encoded = !match.includes('://');
+      const decoded = decodeURIComponent(path);
+      const target = /^\/\?p=\d+$/.test(decoded) ? location.origin + location.pathname : location.origin + decoded;
+      return encoded ? encodeURIComponent(target) : target;
+    });
+  }
   if (query.has('page_id') || query.has('p')) {
     const main = document.querySelector('main, #main');
     if (main) {

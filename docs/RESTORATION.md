@@ -15,6 +15,10 @@ domain changes remain separate work requiring the user's prompt.
   Binary originals are stored once here and checked against the manifest.
 - `archive/failures.json`: source URLs which could not be captured.
 - `archive/forms.json` and `archive/external-links.json`: integration inventory.
+- `archive/archive-recovery.json` and `archive/document-recovery.json`: logs of
+  each Internet Archive page recovery and each targeted document recovery run.
+- `archive/historical-site-urls.json`: evidence-only list of archived URLs from
+  the club's earlier website generations; none of it is imported.
 
 One public archive response (Contact) has the old host's embedded Google Maps
 browser key removed. Its raw bytes are retained locally in Git metadata, outside
@@ -37,6 +41,32 @@ claim that the page still has exactly that content today. The newsletter fallbac
 is from 10 July 2026 and links the December 2025–January 2026 newsletter PDF.
 Unlinked or later uploads cannot be guaranteed without the original account.
 
+## Newsletters and other documents (follow-up, 9 December 2026)
+
+The /newsletter/ page has only ever linked one issue at a time. Its archived
+captures (21 Feb 2024 to 10 Jul 2026) link, in turn, January 2024, July 2024,
+March 2025 and December 2025–January 2026. No capture after 10 July 2026 exists
+and the origin still refuses page requests, so a later issue cannot be confirmed.
+December 2025–January 2026 remains the latest issue with public evidence.
+
+The three superseded newsletters and the 2024 new-member and renewal forms
+(listed in the archive's index of public uploads) were downloaded from the
+origin itself on 9 December 2026: static uploads were still served while
+WordPress pages returned HTTP 503. They sit at their original upload paths, so
+old links resolve, but the recovered pages are not edited to link them. Each
+inventory record has `provenance: origin`, `retrieved_at_utc`, the reason it is
+in scope (`evidence`) and its SHA-256. `scripts/recover_documents.py` performs
+these targeted recoveries: one origin request per file, then the latest HTTP 200
+archive capture, with PDF-signature checks and no retry loop. Contact's map
+marker image (`marker3.png`, referenced by its original map configuration) was
+recovered the same way. `recover_archived.py` now appends to its log rather
+than replacing earlier provenance entries.
+
+The sitemap index lists eight sub-sitemaps and an XSL stylesheet. None was
+captured before the rate limit and none is in the Internet Archive. They are
+recorded in the inventory as unavailable rather than regenerated; verification
+reports them as documented warnings.
+
 ## Compatibility work
 
 Original wording, layout classes and published assets are retained. Internal
@@ -52,6 +82,15 @@ The legacy `?page_id=308` shooting-programme link returned HTTP 404 on the sourc
 before the rate limit and has no available public archive. The normal shooting
 programme navigation remains available. Published blog comments are retained;
 new comment submissions explicitly report the missing WordPress service.
+
+URL rewriting changes only references it can map. Other URLs are left exactly
+as published: JavaScript-escaped URLs are not escaped again, CSS `url()` keeps
+its original quoting, and `url()` rewriting is not applied to JavaScript files
+(it previously corrupted `createObjectURL(...)` in the media player and broke
+the Facebook SDK copy on Contact). The WordPress emoji settings were already
+omitted, so their inline loader is now omitted too; it threw on every page.
+Share buttons on the theme's sample posts embed the old domain; the recovery
+script points them at the domain serving the copy, at view time.
 
 Newsletter PDFs, programme PDFs and membership forms are preserved as downloads.
 Public pages do not provide the WordPress publishing interface, subscriber

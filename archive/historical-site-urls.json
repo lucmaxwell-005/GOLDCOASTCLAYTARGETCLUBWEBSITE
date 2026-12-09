@@ -1,0 +1,995 @@
+{
+  "description": "Public HTML URLs on this domain listed by the Internet Archive CDX index (HTTP 200, collapsed by URL key) that are not part of the current published site. Most belong to earlier website generations (static .htm pages, the index.php site and a 2020-2022 WordPress install). Recorded as evidence only; not imported. Timestamps are the latest listed capture for each URL key in this query.",
+  "query": "https://web.archive.org/cdx/search/cdx?url=goldcoastclaytargetclub.com/&matchType=prefix&filter=mimetype:text/html&filter=statuscode:200&collapse=urlkey&fl=urlkey,timestamp,original&output=json",
+  "queried_at_utc": "2026-12-09T01:09:44Z",
+  "urls": [
+    {
+      "original": "https://goldcoastclaytargetclub.com/2011-august-carnival/",
+      "latest_archive_timestamp": "20220819112634"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2013-moree-2-day-shoot/",
+      "latest_archive_timestamp": "20220819104747"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2014-annual-skeet-carnival/",
+      "latest_archive_timestamp": "20220819102211"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2014-nationals/",
+      "latest_archive_timestamp": "20220819101341"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2014-se-zone-continental-championship/",
+      "latest_archive_timestamp": "20220819113338"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2015-january-trap-carnival/",
+      "latest_archive_timestamp": "20220819102123"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2016-skeet-se-zone-carnival/",
+      "latest_archive_timestamp": "20220819121343"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2019-august-trap-carnival/",
+      "latest_archive_timestamp": "20201030072640"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2019-july-sez-sporting-carnival/",
+      "latest_archive_timestamp": "20220819121418"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2019-ray-stevens-shoot/",
+      "latest_archive_timestamp": "20201030080749"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/2019/11/08/hello-world/",
+      "latest_archive_timestamp": "20220819111931"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/ABOUT-US/",
+      "latest_archive_timestamp": "20201030071711"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/aboutus.htm",
+      "latest_archive_timestamp": "20081120191015"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/ACCOMMODATION%20LIST.htm",
+      "latest_archive_timestamp": "20090105162848"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/Archived%20News.htm",
+      "latest_archive_timestamp": "20110207080832"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/bookings-enquiries/",
+      "latest_archive_timestamp": "20220819113131"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/carnival-weekends/",
+      "latest_archive_timestamp": "20220819102518"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/clubprogram.htm",
+      "latest_archive_timestamp": "20081120184307"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/committee-information/",
+      "latest_archive_timestamp": "20220819111755"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/contact-us/",
+      "latest_archive_timestamp": "20201030065421"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/corporate-bookings/",
+      "latest_archive_timestamp": "20201030071444"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/corporate-event-gallery/",
+      "latest_archive_timestamp": "20201030065809"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/current-program/",
+      "latest_archive_timestamp": "20220819103512"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/august-carnival-night-trap/",
+      "latest_archive_timestamp": "20220819121202"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/august-trap-carnival-day-1/",
+      "latest_archive_timestamp": "20220819112133"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/august-trap-carnival-day-2/",
+      "latest_archive_timestamp": "20220819102833"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/christmas-party-2019/",
+      "latest_archive_timestamp": "20220819120607"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/christmas-shoot-all-disciplines/",
+      "latest_archive_timestamp": "20211028173638"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/may-trench-carnival-day-1/",
+      "latest_archive_timestamp": "20220819110114"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/may-trench-carnival-day-2/",
+      "latest_archive_timestamp": "20210624144800"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-old-dogs-championship/",
+      "latest_archive_timestamp": "20211028181328"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap/",
+      "latest_archive_timestamp": "20220819110442"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-2/",
+      "latest_archive_timestamp": "20220819120755"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-3/",
+      "latest_archive_timestamp": "20220819101506"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-4/",
+      "latest_archive_timestamp": "20220819102344"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-5/",
+      "latest_archive_timestamp": "20210925114747"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-75t/",
+      "latest_archive_timestamp": "20210624151147"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-75t-2/",
+      "latest_archive_timestamp": "20220819102923"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-75t-3/",
+      "latest_archive_timestamp": "20210925124946"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/night-trap-january/",
+      "latest_archive_timestamp": "20220819120348"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/nighttrap-3/",
+      "latest_archive_timestamp": "20220819110515"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/olympic-trap/",
+      "latest_archive_timestamp": "20220819112447"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/olympic-trap-skeet/",
+      "latest_archive_timestamp": "20220819103721"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/police-nationals/",
+      "latest_archive_timestamp": "20210925113405"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/se-zone-sporting-carnival-day-1/",
+      "latest_archive_timestamp": "20210624160118"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/se-zone-sporting-carnival-day-2/",
+      "latest_archive_timestamp": "20210624152959"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet/",
+      "latest_archive_timestamp": "20220819110225"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet-150t/",
+      "latest_archive_timestamp": "20210624150956"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet-150t-2/",
+      "latest_archive_timestamp": "20210624161921"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet-150t-3/",
+      "latest_archive_timestamp": "20220819121309"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet-150t-4/",
+      "latest_archive_timestamp": "20210925112639"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet-150t-5/",
+      "latest_archive_timestamp": "20210925113915"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet-150t-6/",
+      "latest_archive_timestamp": "20211028170420"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet-150t-7/",
+      "latest_archive_timestamp": "20211028172034"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/skeet150t/",
+      "latest_archive_timestamp": "20220819113515"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting/",
+      "latest_archive_timestamp": "20220819105848"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-100t/",
+      "latest_archive_timestamp": "20210624162845"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-100t-2/",
+      "latest_archive_timestamp": "20220819101719"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-100t-3/",
+      "latest_archive_timestamp": "20211028165204"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-100t-4/",
+      "latest_archive_timestamp": "20210925120249"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-100t-5/",
+      "latest_archive_timestamp": "20210925122157"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-100t-6/",
+      "latest_archive_timestamp": "20211028175659"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-2/",
+      "latest_archive_timestamp": "20220819113627"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/sporting-3/",
+      "latest_archive_timestamp": "20220819115836"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trap/",
+      "latest_archive_timestamp": "20220819102605"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trap-2/",
+      "latest_archive_timestamp": "20220819102744"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trap-3/",
+      "latest_archive_timestamp": "20210624150901"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trap-4/",
+      "latest_archive_timestamp": "20210624154131"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trap-5/",
+      "latest_archive_timestamp": "20210925130339"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trap-6/",
+      "latest_archive_timestamp": "20220819101825"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trap-7/",
+      "latest_archive_timestamp": "20211028170559"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trench-100t/",
+      "latest_archive_timestamp": "20210624154339"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trench-100t-2/",
+      "latest_archive_timestamp": "20220819113955"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trench-100t-3/",
+      "latest_archive_timestamp": "20220819115917"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trench-100t-4/",
+      "latest_archive_timestamp": "20210925112412"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trench-100t-5/",
+      "latest_archive_timestamp": "20210925114003"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/event/trench-100t-6/",
+      "latest_archive_timestamp": "20211028171446"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/faqs/",
+      "latest_archive_timestamp": "20201030081426"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/feedback.htm",
+      "latest_archive_timestamp": "20081120185638"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/firearm-licence/",
+      "latest_archive_timestamp": "20220819101009"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/forsale.htm",
+      "latest_archive_timestamp": "20081120184745"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/friday-between-10am-4pm/",
+      "latest_archive_timestamp": "20220819101617"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/front-page/",
+      "latest_archive_timestamp": "20220819113106"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/gallery/",
+      "latest_archive_timestamp": "20201030071212"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/gallery.htm",
+      "latest_archive_timestamp": "20081120183856"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/index.htm",
+      "latest_archive_timestamp": "20090105161410"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?",
+      "latest_archive_timestamp": "20130127020949"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=membership&add_me=true",
+      "latest_archive_timestamp": "20170108090829"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=1",
+      "latest_archive_timestamp": "20170108151846"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=10",
+      "latest_archive_timestamp": "20170108090813"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=11",
+      "latest_archive_timestamp": "20170108084302"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=2",
+      "latest_archive_timestamp": "20170108055012"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=3",
+      "latest_archive_timestamp": "20170108062726"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=4",
+      "latest_archive_timestamp": "20170108151837"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=5",
+      "latest_archive_timestamp": "20160915190632"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=6",
+      "latest_archive_timestamp": "20170108063558"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=7",
+      "latest_archive_timestamp": "20160915202026"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=8",
+      "latest_archive_timestamp": "20170108053522"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3&album=9",
+      "latest_archive_timestamp": "20160915205024"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=myaccount&assist=forgotpassword",
+      "latest_archive_timestamp": "20130923062111"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=classifieds&c_id=2",
+      "latest_archive_timestamp": "20170105163528"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=classifieds&c_id=6",
+      "latest_archive_timestamp": "20170105201253"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=3",
+      "latest_archive_timestamp": "20160915194253"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery&category=6",
+      "latest_archive_timestamp": "20160915194610"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=1",
+      "latest_archive_timestamp": "20130923072612"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=18",
+      "latest_archive_timestamp": "20130923075633"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=19",
+      "latest_archive_timestamp": "20130923083500"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=2",
+      "latest_archive_timestamp": "20130923065553"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=20",
+      "latest_archive_timestamp": "20141109004838"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=21",
+      "latest_archive_timestamp": "20141110074749"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=23",
+      "latest_archive_timestamp": "20141109193758"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=24",
+      "latest_archive_timestamp": "20141110071103"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=25",
+      "latest_archive_timestamp": "20141109011250"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=3",
+      "latest_archive_timestamp": "20130923060218"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=30",
+      "latest_archive_timestamp": "20150122073636"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=31",
+      "latest_archive_timestamp": "20150122073641"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=32",
+      "latest_archive_timestamp": "20150122081239"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=33",
+      "latest_archive_timestamp": "20150122081243"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=34",
+      "latest_archive_timestamp": "20150122073647"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=36",
+      "latest_archive_timestamp": "20150122081248"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=37",
+      "latest_archive_timestamp": "20150122073652"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=38",
+      "latest_archive_timestamp": "20150122073658"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=39",
+      "latest_archive_timestamp": "20150122073703"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=4",
+      "latest_archive_timestamp": "20130923054037"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=40",
+      "latest_archive_timestamp": "20150122081253"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=42",
+      "latest_archive_timestamp": "20150122081258"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=43",
+      "latest_archive_timestamp": "20150122081305"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=44",
+      "latest_archive_timestamp": "20150122073709"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=45",
+      "latest_archive_timestamp": "20150122081309"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=46",
+      "latest_archive_timestamp": "20150122081315"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=47",
+      "latest_archive_timestamp": "20150122081320"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=49",
+      "latest_archive_timestamp": "20151123180353"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=51",
+      "latest_archive_timestamp": "20160126052549"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=52",
+      "latest_archive_timestamp": "20160125100639"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=52&year=2016",
+      "latest_archive_timestamp": "20160915201416"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=53",
+      "latest_archive_timestamp": "20160125235839"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=53&year=2016",
+      "latest_archive_timestamp": "20160915194548"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=54",
+      "latest_archive_timestamp": "20160304182050"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=54&year=2016",
+      "latest_archive_timestamp": "20160915205118"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=55",
+      "latest_archive_timestamp": "20160304183422"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=55&year=2016",
+      "latest_archive_timestamp": "20170104054250"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=56",
+      "latest_archive_timestamp": "20160304102139"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=56&year=2016",
+      "latest_archive_timestamp": "20170104094320"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=58",
+      "latest_archive_timestamp": "20160125110116"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=59",
+      "latest_archive_timestamp": "20160125225256"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=60",
+      "latest_archive_timestamp": "20160126044023"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=61",
+      "latest_archive_timestamp": "20160125095419"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=61&year=2016",
+      "latest_archive_timestamp": "20170104032010"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=62",
+      "latest_archive_timestamp": "20160304100349"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=62&year=2016",
+      "latest_archive_timestamp": "20160915221937"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=63",
+      "latest_archive_timestamp": "20160125113323"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=63&year=2016",
+      "latest_archive_timestamp": "20170104093731"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=65",
+      "latest_archive_timestamp": "20160126055933"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=65&year=2016",
+      "latest_archive_timestamp": "20170103142318"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=66",
+      "latest_archive_timestamp": "20170707193634"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=67",
+      "latest_archive_timestamp": "20170707194801"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=68",
+      "latest_archive_timestamp": "20170707194957"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=69",
+      "latest_archive_timestamp": "20170707193510"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=73",
+      "latest_archive_timestamp": "20170707192845"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=74",
+      "latest_archive_timestamp": "20170707193920"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=75",
+      "latest_archive_timestamp": "20170707194501"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=77",
+      "latest_archive_timestamp": "20170707195835"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=79",
+      "latest_archive_timestamp": "20180722201636"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=79&year=2018",
+      "latest_archive_timestamp": "20190909225428"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=81",
+      "latest_archive_timestamp": "20180722201641"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=81&year=2018",
+      "latest_archive_timestamp": "20190909211401"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=83",
+      "latest_archive_timestamp": "20180722201646"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=83&year=2018",
+      "latest_archive_timestamp": "20190909200421"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=84",
+      "latest_archive_timestamp": "20180722201651"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=84&year=2018",
+      "latest_archive_timestamp": "20190909232734"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=85",
+      "latest_archive_timestamp": "20180722201656"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=85&year=2018",
+      "latest_archive_timestamp": "20190909230534"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=86",
+      "latest_archive_timestamp": "20180722201701"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=86&year=2018",
+      "latest_archive_timestamp": "20190909222516"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=87",
+      "latest_archive_timestamp": "20180722201706"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=87&year=2018",
+      "latest_archive_timestamp": "20190909213744"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/index.php?page=clubprogram&e_id=90",
+      "latest_archive_timestamp": "20180722201711"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&e_id=90&year=2018",
+      "latest_archive_timestamp": "20190909201652"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=aboutus",
+      "latest_archive_timestamp": "20130923064930"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=classifieds",
+      "latest_archive_timestamp": "20130923070625"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram",
+      "latest_archive_timestamp": "20130923053835"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2012",
+      "latest_archive_timestamp": "20170104062140"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2013",
+      "latest_archive_timestamp": "20170103170629"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2014",
+      "latest_archive_timestamp": "20160915193819"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2015",
+      "latest_archive_timestamp": "20170104111048"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2016",
+      "latest_archive_timestamp": "20160915193951"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2017",
+      "latest_archive_timestamp": "20160915212221"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2018",
+      "latest_archive_timestamp": "20190909221516"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&status=active&year=2019",
+      "latest_archive_timestamp": "20190909202709"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&year=2016",
+      "latest_archive_timestamp": "20160915194736"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=clubprogram&year=2018",
+      "latest_archive_timestamp": "20190909222251"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=gallery",
+      "latest_archive_timestamp": "20130923083504"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=links",
+      "latest_archive_timestamp": "20130923080126"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=membership",
+      "latest_archive_timestamp": "20130923072159"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=membership&remove_me=true",
+      "latest_archive_timestamp": "20170108122839"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=news",
+      "latest_archive_timestamp": "20130923071054"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=news&year=2012",
+      "latest_archive_timestamp": "20170108163126"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=news&year=2013",
+      "latest_archive_timestamp": "20170108130021"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=news&year=2014",
+      "latest_archive_timestamp": "20170108135628"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=news&year=2015",
+      "latest_archive_timestamp": "20170108191414"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=news&year=2017",
+      "latest_archive_timestamp": "20190909224622"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=news&year=2018",
+      "latest_archive_timestamp": "20190909225817"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=results",
+      "latest_archive_timestamp": "20130923054104"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=results&year=2012",
+      "latest_archive_timestamp": "20160915183901"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=results&year=2013",
+      "latest_archive_timestamp": "20170104155243"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=results&year=2014",
+      "latest_archive_timestamp": "20170104045709"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/index.php?page=results&year=2015",
+      "latest_archive_timestamp": "20170103215859"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/links.htm",
+      "latest_archive_timestamp": "20081120185944"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/location.htm",
+      "latest_archive_timestamp": "20081120183432"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/majorevents.htm",
+      "latest_archive_timestamp": "20081120185213"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/membership/",
+      "latest_archive_timestamp": "20201030072735"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/membership.htm",
+      "latest_archive_timestamp": "20081120190323"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/michael-diamond-gallery/",
+      "latest_archive_timestamp": "20201030075457"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/news/",
+      "latest_archive_timestamp": "20201030075651"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/newsletters/",
+      "latest_archive_timestamp": "20201030070855"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/newsletters-2021/",
+      "latest_archive_timestamp": "20210415130912"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/newsletters-2022/",
+      "latest_archive_timestamp": "20220703232940"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/newsletters.htm",
+      "latest_archive_timestamp": "20081120190718"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/privacy-policy/",
+      "latest_archive_timestamp": "20220819115034"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/",
+      "latest_archive_timestamp": "20201030064104"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/1st-weekend-of-the-month/",
+      "latest_archive_timestamp": "20210925122933"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/1st-weekend-of-the-month/list/?tribe_event_display=past&tribe_paged=1",
+      "latest_archive_timestamp": "20211028182727"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/carnivals/",
+      "latest_archive_timestamp": "20220819112104"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/christmas-party/",
+      "latest_archive_timestamp": "20220819104230"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/night-trap/",
+      "latest_archive_timestamp": "20211028174722"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/skeet/",
+      "latest_archive_timestamp": "20210925113132"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/skeet/list/?tribe_event_display=past&tribe_paged=1",
+      "latest_archive_timestamp": "20211028165254"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/special-events/",
+      "latest_archive_timestamp": "20211028175735"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/trap/",
+      "latest_archive_timestamp": "20211028183419"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/trench/",
+      "latest_archive_timestamp": "20210925130448"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/category/trench/list/?tribe_event_display=past&tribe_paged=1",
+      "latest_archive_timestamp": "20211028175621"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/list/?tribe_event_display=list&tribe_paged=1",
+      "latest_archive_timestamp": "20211028173109"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/list/?tribe_event_display=list&tribe_paged=2",
+      "latest_archive_timestamp": "20210624161430"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/program/list/?tribe_event_display=past&tribe_paged=1",
+      "latest_archive_timestamp": "20201030081449"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com/program_2008.htm",
+      "latest_archive_timestamp": "20090105163527"
+    },
+    {
+      "original": "http://www.goldcoastclaytargetclub.com:80/program_2010.htm",
+      "latest_archive_timestamp": "20100817034014"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/quicklinks/",
+      "latest_archive_timestamp": "20201030065219"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/range-updates/",
+      "latest_archive_timestamp": "20201030072926"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/results/",
+      "latest_archive_timestamp": "20201030080251"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/sample-page/",
+      "latest_archive_timestamp": "20220819120533"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/saturday-between-1pm-5pm/",
+      "latest_archive_timestamp": "20220819114117"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/skeet.htm",
+      "latest_archive_timestamp": "20110201163505"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/special-events-news-quicklinks/",
+      "latest_archive_timestamp": "20220819112845"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/sporting.htm",
+      "latest_archive_timestamp": "20110201163536"
+    },
+    {
+      "original": "http://goldcoastclaytargetclub.com/trap.htm",
+      "latest_archive_timestamp": "20110201163532"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/trench-practice/",
+      "latest_archive_timestamp": "20220819102023"
+    },
+    {
+      "original": "https://goldcoastclaytargetclub.com/whats-on/",
+      "latest_archive_timestamp": "20220819112258"
+    }
+  ]
+}

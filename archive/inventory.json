@@ -2844,5 +2844,143 @@
     "url": "https://www.goldcoastclaytargetclub.com/wp-content/plugins/wp-simple-firewall/assets/dist/shield-notbot.bundle.js",
     "status": 503,
     "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/01/January2024Newsletter.pdf",
+    "final_url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/01/January2024Newsletter.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "provenance": "origin",
+    "retrieved_from": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/01/January2024Newsletter.pdf",
+    "path": "wp-content/uploads/2024/01/January2024Newsletter.pdf",
+    "bytes": 791212,
+    "sha256": "cc8870b03928b0514ab57a209632965826a2a73bbfede18e96816566f641ef2e",
+    "original_path": "site/wp-content/uploads/2024/01/January2024Newsletter.pdf",
+    "retrieved_at_utc": "2026-12-09T01:15:06Z",
+    "evidence": "Linked from archived /newsletter/ captures 20240221130754, 20240803234102 and 20250810171132 (superseded issues; not linked by the current page)."
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/08/GCCTC_July.pdf",
+    "final_url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/08/GCCTC_July.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "provenance": "origin",
+    "retrieved_from": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2024/08/GCCTC_July.pdf",
+    "path": "wp-content/uploads/2024/08/GCCTC_July.pdf",
+    "bytes": 6306923,
+    "sha256": "28506b0f92b01879660772f2e3518e6ec507d3626bfe06e94de22d6f4ed9f5c0",
+    "original_path": "site/wp-content/uploads/2024/08/GCCTC_July.pdf",
+    "retrieved_at_utc": "2026-12-09T01:15:16Z",
+    "evidence": "Linked from archived /newsletter/ captures 20240221130754, 20240803234102 and 20250810171132 (superseded issues; not linked by the current page)."
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2025/03/March2025Newsletter.pdf",
+    "final_url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2025/03/March2025Newsletter.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "provenance": "origin",
+    "retrieved_from": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2025/03/March2025Newsletter.pdf",
+    "path": "wp-content/uploads/2025/03/March2025Newsletter.pdf",
+    "bytes": 18781669,
+    "sha256": "9dede894ab742a803e1b9b0b45af2a30c0ac5332622fec527ca82feb790a34bc",
+    "original_path": "site/wp-content/uploads/2025/03/March2025Newsletter.pdf",
+    "retrieved_at_utc": "2026-12-09T01:15:27Z",
+    "evidence": "Linked from archived /newsletter/ captures 20240221130754, 20240803234102 and 20250810171132 (superseded issues; not linked by the current page)."
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/NewGCCTC2024.pdf",
+    "final_url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/NewGCCTC2024.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "provenance": "origin",
+    "retrieved_from": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/NewGCCTC2024.pdf",
+    "path": "wp-content/uploads/2023/12/NewGCCTC2024.pdf",
+    "bytes": 285339,
+    "sha256": "6341b90fe80a5325c30146f6f7ef32135152e435e4559a185ddfcbb7b6d8108a",
+    "original_path": "site/wp-content/uploads/2023/12/NewGCCTC2024.pdf",
+    "retrieved_at_utc": "2026-12-09T01:15:47Z",
+    "evidence": "Public upload listed in the Internet Archive CDX index (wp-content/uploads/2023/12/, captured 20240718); 2024 forms superseded by the 2026 forms linked today."
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/RenewalGCCTC2024.pdf",
+    "final_url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/RenewalGCCTC2024.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "provenance": "origin",
+    "retrieved_from": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2023/12/RenewalGCCTC2024.pdf",
+    "path": "wp-content/uploads/2023/12/RenewalGCCTC2024.pdf",
+    "bytes": 285163,
+    "sha256": "2b56a291efc3230dc8fc5f13e1c9d6b6dfad500f735a142bd1f85f2d787cb543",
+    "original_path": "site/wp-content/uploads/2023/12/RenewalGCCTC2024.pdf",
+    "retrieved_at_utc": "2026-12-09T01:15:55Z",
+    "evidence": "Public upload listed in the Internet Archive CDX index (wp-content/uploads/2023/12/, captured 20240718); 2024 forms superseded by the 2026 forms linked today."
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2015/10/marker3.png",
+    "final_url": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2015/10/marker3.png",
+    "status": 200,
+    "content_type": "image/png",
+    "provenance": "origin",
+    "retrieved_from": "https://www.goldcoastclaytargetclub.com/wp-content/uploads/2015/10/marker3.png",
+    "path": "wp-content/uploads/2015/10/marker3.png",
+    "bytes": 1385,
+    "sha256": "bb14bbbe4eb15026e4f73bc415f6dbfa8523b29900ba4ab632f23b6ce4293e85",
+    "original_path": "site/wp-content/uploads/2015/10/marker3.png",
+    "retrieved_at_utc": "2026-12-09T01:18:14Z",
+    "evidence": "Map marker icon referenced by Contact's original Enfold Google Map configuration (av_google_map marker icon)."
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-post-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-page-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-portfolio-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-category-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-post_tag-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-post_format-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-portfolio_entries-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-users-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-index.xsl",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
   }
 ]

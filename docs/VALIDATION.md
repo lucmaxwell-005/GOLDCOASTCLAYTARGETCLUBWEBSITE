@@ -1,3 +1,33 @@
+# Follow-up validation — 9 December 2026 (claude/preservation-follow-up)
+
+Started from main at 4f168011eaaba9de6d331c00749862fc58124acf. The existing build
+and verifier reproduced the recorded baseline (3,007 checks, 0 errors, 1 warning).
+
+`scripts/verify.py` now also checks script-embedded local assets, PDF signatures,
+sitemap/robots targets (documented gaps are warnings, anything else an error),
+doubled URL escaping, unchanged JavaScript calls, and JavaScript syntax (when
+Node is installed; otherwise a warning). Run against the 4f16801 build, the new
+checks fail on the Facebook SDK syntax error, the altered media-player and emoji
+scripts, sixteen files with doubled escaping and the missing map marker. The
+follow-up build passes: 4,552 checks, 0 errors, 10 warnings (nine documented
+sitemap gaps and the original `?page_id=308` link).
+
+Browser checks in the in-app browser at http://127.0.0.1:4173 after rebuilding:
+
+- No new console errors on the homepage, Contact, an audio post, a monthly
+  archive and History. The emoji-loader error (every page) and Contact's
+  Facebook SDK syntax error are gone; the audio post's media player initialises.
+- `?page_id=308` shows the legacy-link notice. Search returns local results.
+- At 375 × 812 the burger menu opens with the original navigation; its
+  Newsletter item opens /newsletter/, which links the December 2025–January 2026
+  PDF. Contact's open-in-Google-Maps fallback link is present.
+- All ten local PDFs return HTTP 200, application/pdf and a PDF signature.
+- Share buttons on sample posts point at the serving domain, not the old one.
+- No booking, payment, email, share or comment submission was sent.
+
+These remain representative checks, not proof of every interaction or of
+pixel-level parity with the rate-limited origin.
+
 # Observed validation — 9 December 2026
 
 The root agent checked the generated site through the in-app browser at

@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 import shutil
 from urllib.parse import urlsplit,quote,urljoin
-from recover import ROOT, SITE, ARCHIVE, normal, internal, CSS_URL, CSS_IMPORT, ABS_URL, Discovery
+from recover import ROOT, SITE, ARCHIVE, ASSET_EXT, normal, internal, CSS_URL, CSS_IMPORT, ABS_URL, Discovery
 
 ESCAPED_URL=re.compile(r'https?:\\/\\/(?:(?!&quot;|&#0?39;|&#x27;|&apos;)[^\s<>\"\')])+')
 
-def rewrite_urls(text,base,mapping):
+def rewrite_urls(text,base,mapping,css_rules=True):
     def resolve(value):
         decoded=html.unescape(value.replace('\\/','/'))
         for candidate,tail in ((decoded,''),(decoded.rstrip(';,'),decoded[len(decoded.rstrip(';,')):])):
@@ -23,10 +23,27 @@ def rewrite_urls(text,base,mapping):
             p=urlsplit(decoded if decoded.startswith(('http:','https:')) else urljoin(base,decoded))
             return p.path+('?'+p.query if p.query else '')+('#'+p.fragment if p.fragment else '')
         return None
-    text=ESCAPED_URL.sub(lambda m:(resolve(m.group(0)) or m.group(0)).replace('/','\\/'),text)
+    # Leave unmatched URLs byte-for-byte: re-escaping an already escaped URL
+    # doubles its backslashes, and adding CSS quotes breaks CSS held in JS strings.
+    def escaped(m):
+        local=resolve(m.group(0))
+        return local.replace('/','\\/') if local else m.group(0)
+    def css(m):
+        value=m.group(1).strip()
+        # url() also matches JavaScript such as createObjectURL(this.response);
+        # only path-like values are CSS references.
+        if not (value.startswith(('/','./','../','http:','https:')) or Path(urlsplit(value).path).suffix.lower() in ASSET_EXT):
+            return m.group(0)
+        local=resolve(value)
+        return m.group(0).replace(value,local,1) if local else m.group(0)
+    def css_import(m):
+        local=resolve(m.group(1))
+        return m.group(0).replace(m.group(1),local,1) if local else m.group(0)
+    text=ESCAPED_URL.sub(escaped,text)
     text=ABS_URL.sub(lambda m:resolve(m.group(0)) or m.group(0),text)
-    text=CSS_URL.sub(lambda m:'url("'+(resolve(m.group(1).strip()) or m.group(1).strip())+'")',text)
-    text=CSS_IMPORT.sub(lambda m:'@import "'+(resolve(m.group(1)) or m.group(1))+'"',text)
+    if css_rules:
+        text=CSS_URL.sub(css,text)
+        text=CSS_IMPORT.sub(css_import,text)
     # Relative legacy query links need the same verified map as absolute URLs.
     attr=re.compile(r'((?:href|src|action)\s*=\s*)([\"\'])([^\"\']+)(\2)',re.I)
     text=attr.sub(lambda m:m[1]+m[2]+(resolve(m[3]) or m[3])+m[4],text)
@@ -64,12 +81,15 @@ def main():
         # The old host's Maps configuration is not a credential for the new host.
         txt=re.sub(r'AIza[0-9A-Za-z_-]{35}','',txt)
         base=r['final_url']
-        txt=rewrite_urls(txt,base,mapping)
+        txt=rewrite_urls(txt,base,mapping,css_rules='javascript' not in ct)
         if 'text/html' in ct:
             parser=Discovery(base);parser.feed((ROOT/r['original_path']).read_text(encoding='utf-8',errors='replace'))
             forms.extend({'page':base,**f} for f in parser.forms);external.update(parser.external)
             # Server-side anti-bot tokens and traps have no role in a static copy.
             txt=re.sub(r'<script\b[^>]*\bid=[\"\'](?:shield[^\"\']*|icwp-wpsf[^\"\']*|wp-emoji[^\"\']*)[\"\'][^>]*>.*?</script>','',txt,flags=re.S|re.I)
+            # The emoji settings block is removed above, so its inline loader module
+            # would throw on every page; modern browsers render emoji natively.
+            txt=re.sub(r'<script\b[^>]*>(?:(?!</script>).)*?wp-emoji-loader\.min\.js\s*</script>','',txt,flags=re.S|re.I)
             txt=re.sub(r'<script\b[^>]*\bid=[\"\']av_googlemaps_framework_globals[\"\'][^>]*>.*?</script>','',txt,flags=re.S|re.I)
             def map_fallback(match):
                 anchor=match.group(2)

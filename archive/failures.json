@@ -8,5 +8,59 @@
     "url": "https://www.goldcoastclaytargetclub.com/wp-content/plugins/wp-simple-firewall/assets/dist/shield-notbot.bundle.js",
     "status": 503,
     "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-post-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-page-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-portfolio-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-category-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-post_tag-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-post_format-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-portfolio_entries-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-users-1.xml",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
+  },
+  {
+    "url": "https://www.goldcoastclaytargetclub.com/wp-sitemap-index.xsl",
+    "status": null,
+    "error": "Unavailable: listed by the captured sitemap index (or its stylesheet) but never captured; WordPress page requests return HTTP 503 (Shield) and the Internet Archive has no capture (checked 2026-12-09T01:19:33Z).",
+    "checked_at_utc": "2026-12-09T01:19:33Z"
   }
 ]

@@ -88,5 +88,45 @@
     "status": "recovered",
     "archive_timestamp": "20260810203431",
     "retrieved_from": "https://web.archive.org/web/20260810203431id_/https://www.goldcoastclaytargetclub.com/type/video/"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-post-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-page-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-posts-portfolio-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-category-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-post_tag-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-post_format-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-taxonomies-portfolio_entries-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-users-1.xml",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap-index.xsl",
+    "status": "not_archived"
+  },
+  {
+    "source": "https://www.goldcoastclaytargetclub.com/wp-sitemap.xsl",
+    "status": "not_archived"
   }
 ]
