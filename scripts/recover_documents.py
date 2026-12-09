@@ -110,7 +110,8 @@ def main():
             record['origin_attempt'] = origin_note
         if args.note:
             record['evidence'] = args.note
-        records.append(record)
+        # A successful recovery supersedes any earlier failure record for this URL.
+        records = [r for r in records if r['url'] != url] + [record]
         existing.add(url)
         write_json(inv_path, records)
         report.append({'url': url, 'status': 'recovered', 'provenance': record['provenance'],

@@ -36,9 +36,10 @@
   for (const link of document.querySelectorAll('a[href*="goldcoastclaytargetclub.com"]')) {
     if (!link.closest('.av-share-box, .av-social-sharing-box')) continue;
     link.href = link.href.replace(oldOrigin, (match, path = '/') => {
+      // Keep the path's own encoding in the plain form; decode only the encoded form.
       const encoded = !match.includes('://');
-      const decoded = decodeURIComponent(path);
-      const target = /^\/\?p=\d+$/.test(decoded) ? location.origin + location.pathname : location.origin + decoded;
+      const plainPath = encoded ? decodeURIComponent(path) : path;
+      const target = /^\/\?p=\d+$/.test(plainPath) ? location.origin + location.pathname : location.origin + plainPath;
       return encoded ? encodeURIComponent(target) : target;
     });
   }
