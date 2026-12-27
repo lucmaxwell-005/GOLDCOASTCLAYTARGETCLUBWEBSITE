@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="narrow stack">
+{% if team %}<section class="panel"><h1>Committee access</h1>
+<p>Editors can update and publish local content. Only administrators can manage accounts.</p>
+{% for person in team %}<div class="row"><b>{{ person.username }}</b>
+{% if person.is_superuser %}Administrator{% else %}<form method="post">{% csrf_token %}<button name="toggle" value="{{ person.pk }}">{% if person.is_active %}Disable access{% else %}Restore access{% endif %}</button></form>{% endif %}</div>{% endfor %}</section>{% endif %}
+<div class="panel"><h2>{% if first %}Create your first administrator{% elif team %}Add an editor{% else %}Change password{% endif %}</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save account</button></form></div></div>
+{% endblock %}

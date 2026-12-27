@@ -1,5 +1,13 @@
 # Task register
 
+## Local committee edition
+
+Lucas prioritised the recovered public experience, new logo and committee updates.
+The prototype on codex/committee-site uses Django locally. See [guide](COMMITTEE-SITE.md).
+Next, independently check roles, draft privacy, notices, PDF replacement,
+search, newsletter history and mobile layout. Use only temporary data.
+R3 and A3 still apply to hosting and any future booking or payment work.
+
 ## Requirements and architecture
 
 | ID | Owner and state | Dependency | Deliverable and acceptance |

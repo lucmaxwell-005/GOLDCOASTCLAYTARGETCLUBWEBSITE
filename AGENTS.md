@@ -1,5 +1,9 @@
 # Gold Coast Clay Target Club website preservation
 
+On codex/committee-site, Lucas authorised the local public-site and committee
+editing prototype, including the supplied crest. Read docs/COMMITTEE-SITE.md.
+Keep site/ and archive/ unchanged. No external launch, payments or bookings.
+
 On codex/requirements-architecture the authorised scope is planning only.
 Read docs/TASKS.md, REQUIREMENTS.md and ARCHITECTURE.md under docs. Use synthetic
 examples. Keep completed committee sheets, credentials and private exports out

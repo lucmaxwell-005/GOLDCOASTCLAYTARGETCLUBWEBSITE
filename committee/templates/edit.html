@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="narrow stack"><a href="/committee/">← Club updates</a>
+<form method="post" enctype="multipart/form-data" class="panel">{% csrf_token %}
+<input type="hidden" name="version" value="{{ version }}">
+<div class="tag">New draft</div>
+<h1>{% if kind == 'notice' %}Club notice{% elif kind == 'issue' %}Newsletter{% elif kind == 'file' %}Replace PDF{% else %}{{ title }}{% endif %}</h1>
+{% if error %}<div class="errorlist" role="alert">{{ error }}</div>{% endif %}
+{% if kind != 'page' %}
+<label for="title">{% if kind == 'issue' %}Issue name{% elif kind == 'file' %}Document label for committee records{% else %}Heading{% endif %}</label>
+<input required name="title" id="title" maxlength="160" value="{{ title }}">
+{% endif %}
+{% if kind == 'notice' %}<label for="body">Message for every page</label>
+<textarea required rows="6" name="body" id="body" maxlength="1200">{{ body }}</textarea>
+{% elif kind == 'page' %}
+<p>Change the text in place. Sections follow the order on the page. Links, images and layout stay as they are.</p>
+{% for pos,tag,text in fields %}<label for="f{{ pos }}">{{ forloop.counter }} · {% if tag == 'p' %}Text{% elif tag == 'td' %}Table entry{% else %}{{ tag|upper }}{% endif %}</label>
+<textarea id="f{{ pos }}" required maxlength="5000" name="{{ pos }}" rows="{% if text|length > 120 %}5{% else %}2{% endif %}">{{ text }}</textarea>{% endfor %}
+{% else %}
+{% if kind == 'file' %}<p>{{ title }}</p>{% endif %}
+<label for="pdf">Public PDF · up to 12 MB</label>
+<input type="file" name="pdf" id="pdf" accept="application/pdf,.pdf" required>
+<p>Use a club-approved document. Never upload completed forms, private contact lists or ID.</p>
+{% endif %}
+<div class="actions bar"><button>Save draft &amp; review</button><a href="/committee/">Cancel</a></div>
+</form></div>
+{% endblock %}

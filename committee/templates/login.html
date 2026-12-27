@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel login"><div class="tag">Committee access</div><h1>Sign in</h1>
+<p>Use your individual club account.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Sign in</button></form></div>
+{% endblock %}

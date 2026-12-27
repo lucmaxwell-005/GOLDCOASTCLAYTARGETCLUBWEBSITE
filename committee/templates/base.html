@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Committee • Gold Coast Clay Target Club</title>
+<link rel="icon" href="/club-logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152a4b;background:#f4f6fa;font:16px/1.5 'Segoe UI',sans-serif}
+a{color:#194f91;text-underline-offset:4px}header{background:#102747;border-bottom:4px solid #f3c748;color:white}
+nav,main{max-width:1080px;margin:auto;padding:0 24px}nav,.row,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav{min-height:86px;padding-block:12px}nav img{width:60px}nav a{color:white;text-decoration:none}
+.brand{display:flex;gap:14px;align-items:center;font-weight:700;line-height:1.25;margin-right:auto}
+.brand small{display:block;color:#cad5eb;font-weight:400;margin-top:4px}nav button{color:white;background:none;padding:0;font-weight:400}
+main{padding-block:38px 80px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-1px}h2{font-size:21px}h3{font-size:17px}
+p,small,.helptext,form ul{color:#51627a}.helptext,form ul,small{font-size:14px}.sub{margin-bottom:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:white;border:1px solid #dae1eb;padding:24px;border-radius:13px;min-width:0;overflow-wrap:anywhere}
+.stack{display:grid;gap:18px}.narrow{max-width:740px;margin:auto}.login{max-width:480px;margin:28px auto}
+.row{padding:13px 0;border-top:1px solid #e1e6ef;justify-content:space-between;gap:8px}.row a{overflow-wrap:anywhere}
+button,.btn{display:inline-block;border:none;color:white;background:#214f8c;padding:11px 18px;border-radius:7px;font:600 15px 'Segoe UI',sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover,button:hover{background:#193663;color:#ffdf77}button.remove{background:#8f2637}
+label{display:block;font-weight:600;color:#152a4b;margin:16px 0 5px}
+input,textarea{font:inherit;width:100%;padding:10px;border:1px solid #a8b7cb;background:#fcfdff;border-radius:6px;color:#182944}
+textarea{resize:vertical}input[type=file]{padding:20px 10px;border:1px dashed #214f8c}
+.actions{margin-top:18px}.tag{color:#8d293b;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;margin-bottom:8px}
+.flash,.errorlist{background:#d9f3e8;padding:12px 18px;border-radius:8px;margin-bottom:16px}.errorlist{color:#93203b;background:#ffe4e9;list-style:none}
+.bar{position:sticky;bottom:0;padding:14px 0;background:white;border-top:1px solid #dae1eb}.preview{white-space:pre-line;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600;padding-block:8px}.new{border-left:4px solid #edc345;padding-left:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main,nav{padding-inline:15px}.panel{padding:17px}nav{gap:14px;font-size:14px}.brand{width:100%}.row{align-items:start}.row a{max-width:100%}}
+</style></head><body>
+<header><nav><a class="brand" href="/committee/"><img src="/club-logo.png" alt=""><div>Gold Coast Clay Target Club<small>Committee workspace</small></div></a>
+<a href="http://127.0.0.1:4181/" target="_blank" rel="noopener">View site ↗</a>
+{% if user.is_authenticated %}{% if user.is_superuser %}<a href="/committee/team/">Team</a>{% endif %}
+<a href="/committee/password/">Password</a>
+<form action="/committee/logout/" method="post">{% csrf_token %}<button>Sign out</button></form>{% endif %}
+</nav></header><main>
+{% for message in messages %}<div class="flash" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}</main></body></html>

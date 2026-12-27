@@ -5,7 +5,13 @@ closing host. The preserved reference retains the site's appearance, wording,
 navigation, documents and external service links. Future redesign and new
 features require a separate brief.
 
-## Current planning phase
+## Current local build
+
+On codex/committee-site, follow the [committee guide](docs/COMMITTEE-SITE.md)
+to start the local site with the new crest and editing workspace. The static
+preview below intentionally shows the preservation version.
+
+## Planning background
 
 Start with the [fillable committee sheet](docs/COMMITTEE.pdf), [requirements](docs/REQUIREMENTS.md),
 [architecture options](docs/ARCHITECTURE.md) and [tasks](docs/TASKS.md).
