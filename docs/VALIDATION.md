@@ -1,3 +1,25 @@
+# Independent review and legacy notice follow-up - 27 December 2026
+
+Claude reviewed 0001b05b326d36c299485f3ad03c5c05b45d1dc7 and reported pass
+with findings. F1 closed at five widths from 320 to 1920px. P0-04 accepted
+on Home, Contact, Newsletter and History at desktop and mobile widths.
+P1-02 passed navigation, carousel, search, audio, share and map link checks
+with one cosmetic finding (F5). External traffic was blocked. No unintended
+content changes reported. Linux rebuilds differed only in line endings on
+75 files. Do not normalize archived sources.
+
+N1: the inline map check cannot detect every CSS override. Measure rendered
+geometry when changing the theme or map. N2-N4: see TEAM.md for viewer limits.
+
+F5 follow-up, pending independent review: the recovery client now wraps its
+status paragraph in the theme container. Rebuild and verify with Node present:
+4,553 checks, zero errors, ten known warnings and eight passing unit tests.
+Local Chrome with external requests blocked reproduced the old homepage x=0.
+Check /, /contact/ and /history/ with ?page_id=308 and ?p=308. In all 18
+cases the status paragraph aligned with the first footer column (x=50 at
+1280 and 768, x=29.25 at 390), without horizontal overflow. All nine plain
+route checks had no notice. The missing legacy page itself remains unavailable.
+
 # Contact correction and PDF audit — 27 December 2026
 
 Claude reported P0-03 pass with findings against
@@ -11,7 +33,7 @@ The new verifier check failed on the old output and passed after rebuilding.
 Chrome with external traffic blocked measured x=320, 640 x 250 at 1280 x 900
 and x=97.5, 195 x 250 at 390 x 844. Toggling viewer guides kept the box fixed.
 Link text wrapped within the mobile box. No horizontal page overflow.
-Independent review of the correction is pending.
+Independent review passed as recorded above.
 
 All ten local PDF routes returned HTTP 200, application/pdf and PDF signatures.
 Response SHA-256 values matched inventory.json. All five distinct direct PDF

@@ -33,6 +33,9 @@ The archived map specifies height 250px. The initial fallback incorrectly filled
 measures 640 x 250 on desktop and 195 x 250 on mobile. Home carousel guides measured 1280 x 538 and 390 x 164.
 These are CSS pixels in the recovered copy. Overlays approximate visible rectangles
 during transitions or clipping. They do not establish parity with the live original.
+Guides cover img elements and the map fallback. CSS backgrounds and external
+widgets are excluded. Use the exact path /__compare/ without query parameters.
+The count includes measured guides even when the overlay is hidden.
 The viewer does not block external requests. Use local-only network filtering during QA.
 
 ## Boundaries and dependencies

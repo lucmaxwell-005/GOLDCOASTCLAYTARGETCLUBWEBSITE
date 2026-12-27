@@ -58,7 +58,10 @@
       const note = document.createElement('p');
       note.setAttribute('role', 'status');
       note.textContent = 'This legacy page link was unavailable on the original website. Please use the navigation menu.';
-      main.prepend(note);
+      const wrap = document.createElement('div');
+      wrap.className = 'container';
+      wrap.append(note);
+      main.prepend(wrap);
     }
   }
   const results = document.getElementById('search-results');
