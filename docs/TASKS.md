@@ -1,5 +1,20 @@
 # Task register
 
+## Requirements and architecture
+
+| ID | Owner and state | Dependency | Deliverable and acceptance |
+|---|---|---|---|
+| R1 | ChatGPT draft ready | Tagged reference and initial feedback | [Requirements](REQUIREMENTS.md) separates evidence, proposals and unanswered decisions |
+| A1 | ChatGPT draft ready | R1 | [Architecture](ARCHITECTURE.md) compares three approaches and defines system boundaries and failure cases |
+| A2 | Claude ready | R1 and A1 exact commit | Independent written review of gaps, alternatives and scenario coverage. Cite IDs, evidence and assumptions. No repository edits |
+| R2 | ChatGPT next | A2 | Consolidate findings into a short club decision sheet. Assign an owner and consequence to each unresolved launch question |
+| R3 | Lucas and club pending | R2 | Confirm launch scope, current content, operational rules, data handling, budget and who can approve each |
+| A3 | ChatGPT pending | R3 and authorised provider evidence | Compare feasible options against agreed scenarios, cost and exit plan. Claude checks evidence before Lucas selects an approach |
+
+The lead maintains shared files. No live integration, purchase or implementation is part of these tasks.
+
+## Preservation history
+
 B is defined in TEAM.md. ChatGPT maintains this register and coordinates integration.
 Claude returns findings separately to avoid simultaneous edits.
 

@@ -1,6 +1,9 @@
 # GCCTC preservation team brief
 
-Independently reviewed reference candidate: c65c4834c9be03ecacdd4ee84fc70a2a649d6d86.
+Approved reference tag `preservation-reference-2026-12` points to c65c4834c9be03ecacdd4ee84fc70a2a649d6d86.
+On `codex/requirements-architecture`, read [requirements](REQUIREMENTS.md),
+[architecture options](ARCHITECTURE.md) and [current tasks](TASKS.md) first.
+The original Claude handoff below is historical. This phase covers planning only.
 See the [P2-02 handover](HANDOVER.md) for acceptance evidence and outstanding work.
 Use this exact commit for comparisons. Later documentation commits move the branch tip.
 
