@@ -110,6 +110,10 @@ Public pages do not provide the WordPress publishing interface, subscriber
 records or mailboxes. Any such private capability needs account/export access;
 it must not be represented as recovered merely because its page was copied.
 
+Contact retains both Facebook loaders. A generated block display rule keeps
+the widget at its column width during repeated SDK measurements. It does not
+scale the iframe or change the theme columns. See VALIDATION.md for limits.
+
 VoucherCart, Facebook and other third-party destinations stay with their
 existing services. Their account control and live availability are separate
 from preserving their links. No submissions or payments are made during QA.

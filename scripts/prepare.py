@@ -103,7 +103,9 @@ def main():
             txt=re.sub(r'<a\b[^>]*href=[\"\'][^\"\']*icwp-wpsf[^\"\']*[\"\'][^>]*>.*?</a>','',txt,flags=re.S|re.I)
             txt=re.sub(r'<link\b[^>]*(?:api\.w\.org|wp-json|xmlrpc\.php)[^>]*>','',txt,flags=re.I)
             txt=re.sub(r'<script type=[\"\']speculationrules[\"\']>.*?</script>','',txt,flags=re.S|re.I)
-            # Contact information and source page content are unchanged.
+            # Keep the column width measurable when Contact's second Facebook SDK parses the widget.
+            if r['path']=='contact/index.html':
+                txt=txt.replace('</head>','<style id="gcctc-facebook-width">.av_facebook_widget_wrap .fb-page{display:block}</style>\n</head>',1)
             txt=txt.replace('</body>','<script src="/assets/recovery.js" defer></script>\n</body>')
             mains=re.findall(r'<main\b[^>]*>(.*?)</main>',txt,re.S|re.I)
             title=re.search(r'<title>(.*?)</title>',txt,re.S|re.I)

@@ -28,7 +28,6 @@ Claude reviewed B at 1280 x 900 and 390 x 844 on Home, Contact, Newsletter and
 History. No missing photographs reported. See VALIDATION.md for integration results.
 Claude accepted P0-04 and P1-02 and verified F1 at 0001b05. Claude independently
 accepted F5 at b252cb5d23d82ce2524b9215ae2e5ff27aea9143. See VALIDATION.md.
-F2 approved and implemented. Claude to verify the new Contact link label and geometry.
-F3 read-only live check complete. Both loader variants displayed the club page.
-F6 open for independent assessment. The Facebook iframe clips inside the footer
-with either loader. Preserve the integration pending review. F4 needs no offline change.
+F2 closed by Claude at 7bb71b9. F3 complete, keep both SDKs. F4 unchanged.
+F6 Contact-only CSS passed live checks. Claude to review the candidate against
+7bb71b9. Defer the 768px column limit to a separate redesign brief.

@@ -1,3 +1,24 @@
+# F6 Contact widget compatibility
+
+Claude accepted F2 at 7bb71b96346e86d8510f1cc0bcbc190bed9106a8. The prior
+F3 comparison kept two loaders in both cases. It did not isolate a second
+parse. In Chrome, unchanged Home, Newsletter and History each requested one
+card with container_width 242 at 1280 x 900 and 332 at 390 x 844. Contact
+requested that same width then zero, producing a clipped 500px iframe.
+
+The Contact-only display:block rule keeps the original column measurable.
+Three in-memory trials and two rebuilt loads per target viewport returned
+one request and one iframe per load. Wrapper clientWidth, scrollWidth and
+iframe width matched at 242 and 332 respectively. The club name and Follow
+button were visible. Only read-only Facebook and CDN traffic was allowed
+outside localhost. No social controls were activated.
+
+At 768px, two rebuilt Contact loads requested 137px but received 180px.
+The 43px excess remains clipped. A different footer layout requires a
+separate brief. Historical rendering and resize without reload remain unknown.
+Rebuild changed only site/contact/index.html. Eight tests passed and 4,553
+checks returned zero errors and ten known warnings. Independent review pending.
+
 # F2 and F3 follow-up
 
 From 848f732847f16957e03c0f422f618343c15fc215, changed only the generated
