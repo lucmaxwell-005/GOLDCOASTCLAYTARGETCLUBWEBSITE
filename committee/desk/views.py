@@ -94,6 +94,17 @@ def team(request):
     return render(request, "account.html", {"form": form, "team": User.objects.order_by("username")})
 
 
+def published_id(key, limit=None):
+    rows = Revision.objects.filter(key=key, live=True)
+    if limit is not None:
+        rows = rows.filter(pk__lte=limit)
+    return rows.values_list("pk",flat=True).first() or 0
+
+
+def outdated(item):
+    return not item.live and item.base_version != published_id(item.key)
+
+
 def latest(key):
     return Revision.objects.filter(key=key).defer("pdf").first()
 
@@ -103,10 +114,29 @@ def latest(key):
 def desk(request):
     live = current()
     recent = Revision.objects.defer("pdf")
-    undo = request.session.pop("undo", None)
+    undo = request.session.get("undo")
+    last_action = recent.filter(pk=undo).first()
+    if not last_action or published_id(last_action.key)!=undo:
+        undo = None
+    activity = list(recent.filter(live=True)[:30])
+    seen = set()
+    for item in activity:
+        item.can_undo = (item.key not in seen and item.publisher == request.user.username
+                         and item.pk != undo)
+        seen.add(item.key)
+    shared_alerts = []
+    if "details" in live:
+        details = json.loads(live["details"].body)
+        for slug, field in (("practicevisitors","visitors"), ("about-us","visitors"),
+                            ("new-shooters","visitors"), ("membersonlypractice","members"),
+                            ("contact","email"), ("2023-corporate","email")):
+            value = details[field].rstrip(".")
+            if value and st.escape(value) not in st.shared(page(slug)[0],f"/{slug}/",live):
+                shared_alerts.append(PAGES[slug])
     return render(request, "desk.html", {
-        "undo":undo,
-        "pages": {k:v for k,v in PAGES.items() if k!=st.PROGRAMME}, "files": st.FILES, "alerts":mismatches(), "recent": recent.filter(live=True)[:30], "notice": live.get("notice"),
+        "shared_alerts":shared_alerts,
+        "undo":undo, "undated":[r for r in issues_for(live) if not r.issue_month],
+        "pages": {k:v for k,v in PAGES.items() if k!=st.PROGRAMME}, "files": st.FILES, "alerts":mismatches(), "recent": activity, "notice": live.get("notice"),
         "issues": issues_for(live),
         "drafts": recent.filter(live=False),
     })
@@ -166,6 +196,8 @@ def edit(request):
     body = old.body if old else ""
     values = json.loads(body) if body and kind == "page" else {}
     blocks = page(name)[1] if kind == "page" else {}
+    blocks={pos:b for pos,b in blocks.items() if not st.managed(name,b[1])}
+    base_id = old.base_version if old and not old.live else published_id(key)
     structured = None
     month = request.POST.get("month", old.issue_month if old else "")
     if kind=="programme":
@@ -176,7 +208,11 @@ def edit(request):
         structured=st.Details(request.POST or None,initial=json.loads(body) if body else st.defaults())
     error = ""
     if request.method == "POST":
-        if request.POST.get("version") != version:
+        if kind=="programme":
+            origin=request.POST.get("origin",request.POST.get("version","0"))
+            if "resume" not in request.GET and origin.isdigit():
+                base_id=published_id(key,int(origin))
+        elif request.POST.get("version") != version:
             return conflict(request,key)
         try:
             data = None
@@ -184,7 +220,7 @@ def edit(request):
                 title = request.POST.get("title", "").strip()
                 if not 1 <= len(title) <= 160:
                     raise ValueError("Enter a title of up to 160 characters.")
-            if kind=="issue" and month and not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[012])",month):
+            if kind=="issue" and not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[012])",month):
                 raise ValueError("Choose a valid issue month.")
             if structured is not None:
                 if not structured.is_valid():
@@ -209,16 +245,20 @@ def edit(request):
             if kind=="page" and json.loads(body)==json.loads(old.body if old else "{}"):
                 raise ValueError("Nothing changed. Edit a section before saving.")
             with transaction.atomic():
-                if str(Revision.objects.filter(key=key).values_list("pk",flat=True).first() or 0)!=version:
-                    return conflict(request,key)
+                newest=str(Revision.objects.filter(key=key).values_list("pk",flat=True).first() or 0)
+                if newest!=version or version!=request.POST.get("version"):
+                    if kind!="programme":
+                        return conflict(request,key)
+                    return render(request,"edit.html",dict(kind=kind,title=title,structured=structured,
+                        version=newest,origin=base_id or 0, error="Another edit was saved. Your events are retained below. Save as a separate draft and compare before publishing."),status=409)
                 r = Revision.objects.create(key="issue:"+uuid4().hex if key=="issue" else key,
-                                            title=title, body=body, pdf=data, issue_month=month, author=request.user.username)
+                                            title=title, body=body, pdf=data, base_version=base_id, issue_month=month, author=request.user.username)
             return redirect(review, pk=r.pk)
         except ValueError as exc:
             error = str(exc)
     fields = [(pos, tag, values.get(pos, text)) for pos,(tag,text) in blocks.items()]
     return render(request, "edit.html", dict(kind=kind, title=title, body=body,
-                                            fields=fields, version=version, error=error, draft=draft, structured=structured, month=month))
+                                            fields=fields, origin=base_id or 0, version=version, error=error, draft=draft, structured=structured, month=month))
 
 
 @login_required
@@ -236,12 +276,12 @@ def review(request, pk):
             if action == "discard" and not item.live:
                 item.delete()
             elif action == "withdraw" and active == item:
-                Revision.objects.create(key=item.key, title=item.title, withdrawn=True,
+                published = Revision.objects.create(key=item.key, title=item.title, withdrawn=True,publisher=request.user.username,
                                         live=True, author=request.user.username)
             elif action == "publish" and not item.withdrawn:
                 if item.key in mismatches() and json.loads(item.body).keys()-page(name)[1].keys():
                     return conflict(request,item.key)
-                if not item.live and item != check and not request.POST.get("confirm"):
+                if not item.live and (item != check or outdated(item)) and not request.POST.get("confirm"):
                     return conflict(request,item.key)
                 if not item.live:
                     item.delete()
@@ -249,7 +289,7 @@ def review(request, pk):
                                         pdf=item.pdf, issue_month=item.issue_month, live=True, author=item.author, publisher=request.user.username)
             else:
                 return HttpResponse("Invalid action",status=400)
-        if action=="publish":
+        if action in ("publish","withdraw"):
             request.session["undo"] = published.pk
         messages.success(request, {"discard":"Draft discarded.", "withdraw":"Removed from the local site.",
                                   "publish":"Published to the local website."}[action])
@@ -263,10 +303,14 @@ def review(request, pk):
             if new.get(pos,text) != prior.get(pos,text):
                 changes.append((prior.get(pos,text), new.get(pos,text)))
     if kind=="details" and item.body:
-        previous=json.loads(active.body) if active else {}
-        changes=[(st.Details.base_fields[k].label + " · " + previous.get(k,""),v) for k,v in json.loads(item.body).items()]
-    table=st.schedule(json.loads(item.body)) if kind=="programme" and item.body else ""
-    return render(request, "review.html", dict(item=item, table=table, mismatch=changed_template, stale=not item.live and last!=item, active=item==active, changes=changes,
+        previous=json.loads(active.body) if active else st.defaults()
+        changes=[(st.Details.base_fields[k].label + " · " + previous.get(k,""),v) for k,v in json.loads(item.body).items() if previous.get(k,"")!=v]
+    table=st.schedule(json.loads(item.body),review=True) if kind=="programme" and item.body else ""
+    differences=[]
+    if table and item!=active:
+        before=json.loads(active.body) if active else st.original_events(page(st.PROGRAMME)[0])
+        differences=st.event_changes(before,json.loads(item.body))
+    return render(request, "review.html", dict(item=item, table=table, differences=differences, mismatch=changed_template, stale=not item.live and (last!=item or outdated(item)), active=item==active, changes=changes,
                   history=Revision.objects.filter(key=item.key).defer("pdf")[:30],
                   kind=kind, version=last.pk))
 
@@ -284,13 +328,14 @@ def undo(request):
     if request.method != "POST":
         return HttpResponseForbidden()
     r = get_object_or_404(Revision,pk=request.POST.get("published"),publisher=request.user.username,live=True)
-    if latest(r.key) != r:
+    if published_id(r.key) != r.pk:
         return conflict(request,r.key)
     old = Revision.objects.filter(key=r.key,live=True,pk__lt=r.pk).first()
     Revision.objects.create(key=r.key,title=old.title if old else r.title,
         withdrawn=not old or old.withdrawn,body=old.body if old else "",
         pdf=old.pdf if old else None,issue_month=old.issue_month if old else "",
         author=old.author if old else request.user.username,publisher=request.user.username,live=True)
+    request.session.pop("undo",None)
     messages.success(request,"Publication undone.")
     return redirect("/committee/")
 
@@ -310,7 +355,7 @@ def preview(request, pk):
         html = render_page(source,route,live)
     except TemplateMismatch:
         return conflict(request,item.key)
-    public = "http://127.0.0.1:4181"
+    public = settings.PUBLIC_URL
     html = re.sub(r"<head[^>]*>",lambda m:m[0]+f'<base href="{public}/">',html,1)
     html = re.sub(r'(<a\b[^>]*?)\bhref=',r'\1data-disabled=',html,flags=re.I)
     response = HttpResponse(html)

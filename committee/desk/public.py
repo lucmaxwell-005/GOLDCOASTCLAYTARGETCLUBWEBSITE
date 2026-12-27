@@ -11,7 +11,7 @@ from django.conf import settings
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.views.static import serve
 from .models import Revision
-from .structured import shared, FILES
+from .structured import shared, FILES, managed
 from django.utils.text import slugify
 
 SITE = settings.SITE
@@ -90,7 +90,7 @@ def mismatches():
 
 def issues_for(published):
     return sorted((v for k,v in published.items() if k.startswith("issue:")),
-                  key=lambda r:r.issue_month or r.created.strftime("%Y-%m"), reverse=True)
+                  key=lambda r:r.issue_month, reverse=True)
 
 
 def apply_copy(slug, revision):
@@ -99,7 +99,7 @@ def apply_copy(slug, revision):
     if values.keys() - blocks.keys():
         raise TemplateMismatch(slug)
     for pos in reversed(blocks):
-        if pos not in values:
+        if pos not in values or managed(slug,blocks[pos][1]):
             continue
         start = int(pos.split("-")[1])
         end = source.index("<", start)
@@ -138,12 +138,15 @@ def render(source, route, published):
     if route == "/newsletter/":
         issues = issues_for(published)
         if issues:
-            source = source.replace(ISSUE, document_url(issues[0]))
-            links = "".join(f'<li><a href="{document_url(i)}">{escape(i.title)}</a></li>' for i in issues)
+            newer = [i for i in issues if i.issue_month >= "2026-01"]
+            if newer:
+                source = source.replace(ISSUE, document_url(newer[0]))
+            def links(records):
+                return "".join(f'<li><a href="{document_url(i)}">{escape(i.title)}</a></li>' for i in records)
             archive = f'<li><a href="{ISSUE}">December 2025 – January 2026</a></li>'
-            source = source.replace("Click here for our lastest newsletter</p>",
-                                    f'Latest issue · {escape(issues[0].title)}</p>')
-            source = source.replace("</main>", f'<h2>Newsletter archive</h2><ul>{links}{archive}</ul></main>', 1)
+            label = escape(newer[0].title) if newer else "December 2025 – January 2026"
+            source = source.replace("Click here for our lastest newsletter</p>",f"Latest issue · {label}</p>")
+            source = source.replace("</main>", f'<h2>Newsletter archive</h2><ul>{links(newer)}{archive}{links(issues[len(newer):])}</ul></main>', 1)
     for filename, label in FILES.items():
         r = published.get("file:" + filename)
         href = document_url(r) if r else DOCS[filename]
@@ -152,6 +155,8 @@ def render(source, route, published):
                         source, flags=re.S)
     if route == "/newsletter/":
         source = re.sub(r'<img[^>]+NEWSLETTER-300x112.jpg[^>]*>', '<span class="club-download">Read newsletter</span>',source)
+    if getattr(settings,"PRACTICE",False):
+        source=re.sub(r"<body[^>]*>",lambda m:m[0]+'<div style="background:#ffdf77;color:#112746;text-align:center;padding:6px">Practice site · Fictional updates only</div>',source,1)
     if notice := published.get("notice"):
         banner = ('<aside style="background:#163765;color:white;padding:16px 0;overflow-wrap:anywhere">'
                   '<div class="container"><b style="color:#ffdc56">' + escape(notice.title) +
@@ -184,9 +189,12 @@ def serve_public(request, path):
         pages = json.loads((SITE / path).read_bytes())
         for item in pages:
             slug = ROUTES.get(item["url"])
+            if slug and (candidate:=published.get("page:"+slug)) and json.loads(candidate.body).keys()-page(slug)[1].keys():
+                item.update(title="",text="")
+                continue
             if slug and (r := published.get("page:" + slug)):
                 item["text"] = search_text(apply_copy(slug, r))
-            if "details" in published or "programme" in published:
+            if "details" in published or "programme" in published or slug in ("club-shooting-programme","contact","2023-corporate"):
                 route = item["url"]
                 if slug or route == "/2023-corporate/":
                     base = apply_copy(slug,r) if slug and (r:=published.get("page:"+slug)) else page(slug)[0]
@@ -195,7 +203,7 @@ def serve_public(request, path):
                 item["text"] += " " + " ".join(v.title for k,v in published.items() if k.startswith("issue:"))
             if item["url"] == "/" and "notice" in published:
                 item["text"] += " " + published["notice"].title + " " + published["notice"].body
-        return JsonResponse(pages, safe=False)
+        return JsonResponse([p for p in pages if p["title"]], safe=False)
     if "\\" in path or ".." in Path(path).parts or ":" in path:
         raise Http404
     target = (SITE / path).resolve()

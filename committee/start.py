@@ -24,15 +24,15 @@ def main():
             pass  # Do not log the initial setup URL.
 
     call_command("migrate", interactive=False, verbosity=0)
-    with LocalServer(("127.0.0.1", 4181), QuietHandler) as server:
+    with LocalServer(("127.0.0.1", settings.PORT), QuietHandler) as server:
         server.set_app(get_wsgi_application())
-        url = "http://localhost:4181/committee/"
+        url = f"http://localhost:{settings.PORT}/committee/"
         if not get_user_model().objects.exists():
             url += "setup/?" + urlencode({"key": settings.START_KEY})
         shortcut = settings.DATA / "open.html"
         shortcut.write_text('<!doctype html><meta name="referrer" content="no-referrer">'
                             f'<a href="{url}">Open committee workspace</a>',encoding="utf8")
-        print("Club site: http://127.0.0.1:4181/  |  Committee shortcut:", shortcut, flush=True)
+        print(f"Club site: {settings.PUBLIC_URL}/  |  Committee shortcut:", shortcut, flush=True)
         if not os.getenv("CLUB_NO_BROWSER"):
             webbrowser.open(url)
         try:

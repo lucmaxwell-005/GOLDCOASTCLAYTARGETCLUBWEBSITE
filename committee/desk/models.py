@@ -14,5 +14,8 @@ class Revision(models.Model):
 
     issue_month = models.CharField(max_length=7, blank=True)
     publisher = models.CharField(max_length=150, blank=True)
+    base_version = models.PositiveIntegerField(null=True)
+    legacy_title = models.CharField(max_length=160, blank=True)
+
     class Meta:
         ordering = ["-pk"]

@@ -2,7 +2,7 @@
 {% block content %}
 <div class="narrow stack"><a href="/committee/">← Club updates</a>
 <form method="post" enctype="multipart/form-data" class="panel">{% csrf_token %}
-<input type="hidden" name="version" value="{{ version }}">
+<input type="hidden" name="origin" value="{{ origin }}"><input type="hidden" name="version" value="{{ version }}">
 <div class="tag">New draft</div>
 {% if draft %}<p class="new">Draft by {{ draft.author }} · {{ draft.created }}. {% if request.GET.resume %}Continuing the selected draft.{% else %}Starting from published content. <a href="/committee/review/{{ draft.pk }}/">Review draft separately</a>{% endif %}</p>{% endif %}
 <h1>{% if kind == 'notice' %}Club notice{% elif kind == 'issue' %}Newsletter{% elif kind == 'file' %}Replace PDF{% else %}{{ title }}{% endif %}</h1>
@@ -10,14 +10,14 @@
 {% if kind == "details" %}<p>Use public details only. Publishing replaces the contact picture and updates the shared footer.</p>{{ structured.as_p }}
 {% elif kind == "programme" %}{% include "events.html" %}
 {% elif kind != 'page' %}
-{% if kind == "issue" %}<label>Issue month<input required type="month" name="month" value="{{ month }}"></label>{% endif %}
-<label for="title">{% if kind == 'issue' %}Issue name{% elif kind == 'file' %}Document label for committee records{% else %}Heading{% endif %}</label>
+{% if kind == "issue" %}<label>Issue month (YYYY-MM)<input required type="month" name="month" value="{{ month }}"></label>{% endif %}
+<label for="title">{% if kind == 'issue' %}Issue name{% elif kind == 'file' %}Button text on the public page{% else %}Heading{% endif %}</label>
 <input required name="title" id="title" maxlength="160" value="{{ title }}">
 {% endif %}
 {% if structured %}{% elif kind == 'notice' %}<label for="body">Message for every page</label>
 <textarea required rows="6" name="body" id="body" maxlength="1200">{{ body }}</textarea>
 {% elif kind == 'page' %}
-<p>Change the text in place. Sections follow the order on the page. Clear a field to remove its text. Shared club details override the original hours and contact text. Links, images and layout stay as they are.</p>
+<p>Change the text in place. Sections follow the order on the page. Clear a field to remove its text. Change shared hours and contact information in <a href="?key=details">Club details</a>. Links, images and layout stay as they are.</p>
 {% for pos,tag,text in fields %}<label for="f{{ pos }}">{{ forloop.counter }} · {% if tag == 'p' %}Paragraph{% elif tag == 'td' %}Table entry{% else %}Heading{% endif %}</label>
 <textarea id="f{{ pos }}" maxlength="5000" name="{{ pos }}" rows="{% if text|length > 120 %}5{% else %}2{% endif %}">{{ text }}</textarea>{% endfor %}
 {% else %}

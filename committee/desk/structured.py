@@ -32,7 +32,7 @@ class Details(forms.Form):
 def defaults():
     source = (settings.SITE/"contact/index.html").read_text(encoding="utf8")
     # Public contact as printed on the recovered BradPark-300x112 image.
-    return dict(landline="(07) 5546 1368",contact="Brad Park",phone="0432 040 927",email=re.search('mailto:([^"]+)',source)[1],
+    return dict(landline="(07) 5546 1368",contact="Brad Park",phone="0432 040 927",email="secretary@goldcoastclaytargetclub.com",
                 address=source.split("Address</strong><br />")[1].split("</p>")[0].strip(),
                 captains="\n".join(re.findall("<p>(.*?)</p>",source.split("Discipline Captains</h3>")[1].split("</section>")[0])))
 
@@ -42,6 +42,7 @@ class Event(forms.Form):
     time = forms.CharField(max_length=50,required=False)
     title = forms.CharField(max_length=240)
     details = forms.CharField(max_length=400,required=False)
+    copied = forms.BooleanField(required=False,widget=forms.HiddenInput)
     cancelled = forms.BooleanField(required=False)
 
 
@@ -65,17 +66,35 @@ def original_events(source):
     return result
 
 
-def schedule(events):
+def schedule(events, review=False):
     rows = []
     for e in events:
         day = date.fromisoformat(e["date"]).strftime("%a %d %b %Y")
         status = "<strong>Cancelled · </strong>" if e.get("cancelled") else ""
+        if review and e.get("copied"):
+            status="Check date · "+status
         rows.append(f'<tr><td>{day}</td><td>{escape(e["time"])}</td><td>{status}{escape(e["title"])}<br>{escape(e.get("details",""))}</td></tr>')
     return ('<h2>Club shooting programme</h2><table class="program"><thead><tr><th>Date</th>'
             '<th>Time</th><th>Event</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
 
 
+def managed(slug, value):
+    rules = {
+        "practicevisitors": ("Saturday Practice 1.", "Olympic Trap 10.", "Club Phone Number", "Come and Try shoots from"),
+        "membersonlypractice": ("Thursday 10.", "Friday 10.", "appropriately licenced"),
+        "contact": ("Address", "Gross Rd"),
+        "2023-corporate": ("CONTACT BRAD",),
+        "about-us": ("Practice is available most Saturdays",),
+        "new-shooters": ("These are held on most Saturdays",),
+    }
+    return any(part in value for part in rules.get(slug, ()))
+
+
 def shared(source,route,live):
+    if route=="/club-shooting-programme/" and "programme" not in live:
+        # Retain the recorded date. The later September 14 was a Saturday.
+        source=re.sub(r"(>April</td>.*?)Saturday 14<sup>th</sup>",
+                      lambda m:m[1]+"Sunday 14<sup>th</sup>",source,1,flags=re.S)
     if route=="/club-shooting-programme/" and "programme" in live:
         table=schedule(json.loads(live["programme"].body))
         source=re.sub(r'<h2>.*?</table>(?=.*?entry-footer).*?(?=</div><footer class="entry-footer")',
@@ -83,7 +102,7 @@ def shared(source,route,live):
     if "details" not in live:
         if "BradPark-300x112.jpg" not in source:
             return source
-        d=defaults()
+        d=dict(defaults(),visitors="",members="")
     else:
         d=json.loads(live["details"].body)
     text={k:escape(v) for k,v in d.items()}
@@ -91,9 +110,16 @@ def shared(source,route,live):
     phone=f'<a href="tel:{re.sub("[^+0-9]","",d["phone"])}">{text["phone"]}</a>'
     card=f'<strong>{text["contact"]}</strong><br>{phone}<br>{email}'
     source=re.sub(r'<img[^>]*BradPark-300x112.jpg[^>]*>',lambda _:card,source)
-    source=re.sub(r'<a href="mailto:[^"]+"[^>]*>Click here to Email Us</a>',lambda _:email,source)
+    source=re.sub(r'<p><a href="mailto:[^"]+"[^>]*>Click here to Email Us</a></p>', "",source)
+    source=source.replace("CONTACT BRAD FOR MORE INFORMATION","Contact us for more information")
+    if route=="/contact/":
+        hours="".join(f'<p><strong>{k.title()}</strong> · {text[k]}</p>' for k in ("visitors","members") if d[k])
+        if text.get("landline"):
+            hours+=f'<p>Club phone · {text["landline"]}</p>'
+        source=re.sub(r'(<strong>Address</strong><br />.*?</p>)',lambda m:m[1]+hours,source,1,flags=re.S)
     if "details" not in live:
         return source
+    source=source.replace("please contact Paul Santarossa at the club number","please call the club")
     source=re.sub(r'(<strong>Address</strong><br />).*?</p>',lambda m:m[1]+text["address"]+'</p>',source,1,flags=re.S)
     source=re.sub(r'api=1&amp;query=[^"]+',lambda _:'api=1&amp;query='+quote(d["address"]),source)
     source=re.sub(r'(Discipline Captains</h3>\s*<div class="textwidget">).*?</div>',
@@ -101,12 +127,37 @@ def shared(source,route,live):
     source=source.replace("Club Phone Number (07) 5546 1368","Club Phone Number "+(text.get("landline") or text["phone"]))
     if d["visitors"]:
         source=re.sub(r'Saturday Practice 1\.00 p\.m\. to 4\.00 p\.m\. ',lambda _:text["visitors"]+" ",source)
-        source=source.replace('These are held on most Saturdays between 1.00 pm and 4.00 pm.',text["visitors"])
+        sentence = text["visitors"].rstrip(".") + ". "
+        for phrase in ("These are held on most Saturdays between 1.00 pm and 4.00 pm.",
+                       "Practice is available most Saturdays from 1.00 p.m. to 4.00 p.m."):
+            source=source.replace(phrase,sentence)
         source=source.replace("Come and Try shoots from 1.00 p.m.","Come and Try shoots")
     if d["members"] and route=="/membersonlypractice/":
-        source=re.sub(r'<p><strong><u>Thursday .*?</p>\s*<p><strong><u>Friday .*?</p>',
-                      lambda _:'<p>'+text['members']+'</p>',source,1,flags=re.S)
-    if route=="/contact/":
-        hours="".join(f'<p><strong>{k.title()}</strong> · {text[k]}</p>' for k in ("visitors","members") if d[k])
-        source=source.replace('</main>',hours+'</main>',1)
+        source=re.sub(r"<u>Thursday [^<]*</u>",lambda _:"<u>"+text["members"]+"</u>",source,1)
+        source=re.sub(r"<u>Friday [^<]*</u>", "<u>Practice conditions</u> ",source,1)
     return source
+
+
+def event_changes(before, after):
+    def describe(event):
+        values = [event.get(k) or "" for k in ("date","time","title","details")]
+        if event.get("cancelled"):
+            values.append("Cancelled")
+        return " · ".join(v.replace("\n","") for v in values if v)
+    remaining = list(after)
+    missing = []
+    for event in before:
+        match = next((e for e in remaining if describe(e)==describe(event)),None)
+        if match:
+            remaining.remove(match)
+        else:
+            missing.append(event)
+    changes=[]
+    for event in missing:
+        match=next((e for e in remaining if (e["date"],e["time"])==(event["date"],event["time"])),None)
+        if match:
+            changes.append("Changed: "+describe(event)+" → "+describe(match))
+            remaining.remove(match)
+        else:
+            changes.append("Removed: "+describe(event))
+    return changes+["Added: "+describe(e) for e in remaining]

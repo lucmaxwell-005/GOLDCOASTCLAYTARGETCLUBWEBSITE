@@ -3,6 +3,12 @@
 This version runs on one computer. No member database or online booking service
 is involved. Changes appear only in the local preview. No hosting is configured.
 
+For the supervised trial use **Start Meeting.cmd** and [the meeting guide](MEETING.md).
+This uses port 4182, separate cookies and work/meeting. The regular prototype
+below uses port 4181. Keep both private. Back up existing trial data privately
+before upgrading. Migration 0003 stores prior document labels in legacy_title
+and resets public buttons to standard names. Check replacements before reuse.
+
 ## Start on Lucas's PC
 
 Double-click **Start Club.cmd** from the project folder. Leave the window open.
@@ -30,15 +36,17 @@ after the first account is created or when the server restarts.
    captains and practice hours. Leave hours blank to keep the base copy. Check
    Contact, Corporate, New Shooters and both practice pages after a change.
    The supplied details are historical. Verify them before any release.
-3. **Manage events** opens the recovered programme as rows. Filter by date or
+3. **Manage events** opens the recovered programme as rows. Filter by month name, date or
    title. Expand a row to edit, mark cancelled or tick Delete. Copy a year into
-   an unused year, then check weekdays, leap dates and cancellations before
+   an unused year. The same weekday occurrence is used, falling back to the last
+   when a fifth is missing. Check holidays, duplicate dates and cancellations before
    saving. Dates sort on save. Up to 300 rows. No dates are confirmed by copying.
 4. **Write notice** posts one site-wide message. Remove it manually when it expires.
    Use **Website information** for other text. Clearing a field removes its text.
 5. **Upload newsletter** requires an issue name, issue month and public PDF
    up to 25 MB. The newest month leads. Ties use publication order. Legacy
-   uploads without a month use their publication month until corrected.
+   uploads without a month appear last and prompt a correction. The original
+   December 2025 to January 2026 edition counts as January 2026.
    **Forms & programmes** changes the PDF and public link label.
    Never upload completed forms. PDF parsing is not a malware scan.
 6. **Save draft & review** then **Preview page** for a static page view without
@@ -46,13 +54,13 @@ after the first account is created or when the server restarts.
    Editing starts from published content. Open a draft explicitly to continue it.
    Review differences before confirming an older draft. It replaces the whole item.
 7. **Publish to local site** and refresh the public page. Use **Undo last publication**
-   immediately on the dashboard or **Version history** later. Old published
+   on the dashboard, **Undo this change** in Recent activity or **Version history** later. Old published
    documents may remain reachable by direct URL. After a template warning,
    stop editing that page and restore its previous source before reconciling data.
 
 ## Review checkpoint
 
-Follow-up to e874fb1. Use synthetic data to check the seven tasks above.
+Follow-up to 8c677fa. Use synthetic data to check the seven tasks above.
 The original artwork remains in committee/club-logo.png. The public and desk
 headers now serve a 288px derivative. Newsletter and document links use text.
 The shared details form targets the original markup. Independently check
@@ -74,13 +82,14 @@ The Django edition serves committee/club.css after the original theme styles.
 Compare it with 1e368bd for visual changes and with the preservation tag for
 public functionality. The crest, photographs, menu structure and wording from
 1e368bd are retained. Check both slides, the voucher link, keyboard focus,
-body text and the active navigation item. The committee interface is unchanged.
+body text and the active navigation item. Check the practice label on both views in meeting mode.
 
 Local Chromium checks covered Home, Contact, Newsletter, Saturday practice,
 Membership Forms, History and New Shooters at 320, 390, 768, 1024 and 1280px
 with external requests blocked. No horizontal page overflow was observed.
 Both carousel slides fit and the mobile menu opened at 390px. The committee
-suite passed nine tests. Independent workflow review is still due.
+suite now includes regression tests for continued drafts, conflicts,
+withdrawals, shared hours and issue order. A focused independent recheck is due.
 
 For a disposable review, point CLUB_DATA to a new private temporary directory
 and set CLUB_NO_BROWSER=1 before running committee/start.py. Use that directory's

@@ -115,3 +115,5 @@
 @media (min-width: 990px) and (max-width: 1120px) {
     #top #header_main_alternate .av-main-nav > li > a { padding-inline: 7px; }
 }
+#top #main .entry-content > h2 { color: var(--club-ink); text-transform:none; letter-spacing:normal }
+#top a[href^="mailto:"], #top a[href^="tel:"] { display:inline-block; min-height:28px; overflow-wrap:anywhere }

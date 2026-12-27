@@ -6,7 +6,7 @@ if exist ".venv\Scripts\python.exe" set "CLUB_PYTHON=%CD%\.venv\Scripts\python.e
 if not exist "%CLUB_PYTHON%" set "CLUB_PYTHON=python"
 "%CLUB_PYTHON%" committee\start.py
 if errorlevel 1 (
-  echo If the preview is already running, visit http://localhost:4181/committee/
+  if "%CLUB_PRACTICE%"=="1" (echo Meeting preview uses http://localhost:4182/committee/) else (echo Club preview uses http://localhost:4181/committee/)
   echo For installation instructions, see docs/COMMITTEE-SITE.md.
   pause
 )

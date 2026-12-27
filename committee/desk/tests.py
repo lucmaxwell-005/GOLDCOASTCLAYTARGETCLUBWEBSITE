@@ -28,6 +28,7 @@ class DeskTests(TestCase):
         self.web = Client(HTTP_HOST="127.0.0.1:4181")
 
     def draft(self, key, version=0, **fields):
+        if key.startswith("issue"): fields.setdefault("month","2027-04")
         response = self.staff.post("/committee/edit/?key="+key, {"version":version, **fields})
         self.assertEqual(response.status_code, 302)
         return Revision.objects.first()
@@ -99,14 +100,15 @@ class DeskTests(TestCase):
 
     def test_invalid_upload(self):
         response = self.staff.post("/committee/edit/?key=issue",
-            {"version":"0","title":"Test","pdf":SimpleUploadedFile("fake.pdf",b"not a PDF")})
+            {"version":"0","title":"Test","month":"2027-04","pdf":SimpleUploadedFile("fake.pdf",b"not a PDF")})
         self.assertContains(response,"unencrypted PDF")
         self.assertFalse(Revision.objects.exists())
 
     def test_page_updates_search_and_concurrency(self):
         for slug in PAGES.keys()-{"club-shooting-programme"}:
             key = "page:"+slug
-            pos = next(iter(page(slug)[1]))
+            from .structured import managed
+            pos = next(k for k,(_,v) in page(slug)[1].items() if not managed(slug,v))
             change = {pos:"Sample unique "+slug}
             r = self.draft(key,**change)
             stale = self.staff.post("/committee/edit/?key="+key,{"version":"0", **change})
@@ -187,3 +189,63 @@ class DeskTests(TestCase):
         post=self.action(draft,"publish")
         self.staff.post("/committee/undo/",{"published":post.pk})
         self.assertNotContains(self.web.get("/"),"Preview only")
+
+    def test_continued_programme_remembers_publication(self):
+        a = {"form-TOTAL_FORMS":1, "form-INITIAL_FORMS":0, "form-0-date":"2027-01-10",
+             "form-0-title":"First event"}
+        draft = self.draft("programme", **a)
+        other = Client(HTTP_HOST="localhost:4181")
+        other.force_login(get_user_model().objects.create_user("colleague"))
+        url = "/committee/edit/?key=programme"
+        other.post(url, {**a, "version":draft.pk, "form-0-title":"Other event"})
+        second = Revision.objects.first()
+        other.post(f"/committee/review/{second.pk}/", {"version":second.pk,"action":"publish"})
+        live = Revision.objects.first()
+        response = self.staff.post(url+"&resume="+str(draft.pk), {**a,"version":live.pk})
+        review = self.staff.get(response.url)
+        self.assertContains(review, 'name="confirm"')
+        self.assertContains(review, "Other event")
+        self.assertEqual(self.staff.post(response.url, {"version":Revision.objects.first().pk,
+                         "action":"publish"}).status_code,409)
+        self.assertContains(self.web.get("/club-shooting-programme/"), "Other event")
+
+    def test_conflicting_added_event_survives(self):
+        fields = {"form-TOTAL_FORMS":1,"form-INITIAL_FORMS":0,"form-0-date":"2027-01-10",
+                  "form-0-title":"Existing"}
+        self.draft("programme", **fields)
+        response = self.staff.post("/committee/edit/?key=programme",
+            {**fields,"version":0,"form-0-title":"Unsaved addition"})
+        self.assertContains(response,"Unsaved addition",status_code=409)
+        self.assertEqual(Revision.objects.count(),1)
+
+    def test_withdrawal_undo_survives_refresh_and_draft(self):
+        live = self.action(self.draft("notice",title="Trial closure",body="Trial"),"publish")
+        removed = self.action(live,"withdraw")
+        self.staff.get("/committee/")
+        self.draft("notice",removed.pk,title="Future notice",body="Test")
+        self.assertContains(self.staff.get("/committee/"),"Undo last publication")
+        self.staff.post("/committee/undo/",{"published":removed.pk})
+        self.assertContains(self.web.get("/"),"Trial closure")
+
+    def test_shared_hours_and_fixed_conditions(self):
+        self.action(self.draft("details",contact="Test Role",phone="00000000",landline="00000001",
+            email="trial@example.org",address="Trial Rd",captains="Example",
+            visitors="Saturday noon",members="Tuesday mornings"),"publish")
+        for slug in ("practicevisitors","new-shooters","contact","about-us"):
+            self.assertContains(self.web.get("/"+slug+"/"),"Saturday noon")
+        self.assertNotContains(self.staff.get("/committee/edit/?key=page:practicevisitors"),"Saturday Practice 1.")
+        members = self.web.get("/membersonlypractice/")
+        self.assertContains(members,"Tuesday mornings")
+        self.assertContains(members,"appropriately licenced",count=2)
+        self.assertContains(members,"Trap and Skeet")
+        contact = self.web.get("/contact/")
+        self.assertContains(contact,"00000001")
+        self.assertContains(contact,"mailto:trial@example.org",count=1)
+        self.assertNotContains(self.web.get("/2023-corporate/"),"CONTACT BRAD")
+
+    def test_historical_issue_and_calendar(self):
+        self.action(self.draft("issue",title="Old issue",month="2025-03",pdf=sample()),"publish")
+        self.assertContains(self.web.get("/newsletter/"),"Latest issue · December 2025")
+        programme = self.web.get("/club-shooting-programme/")
+        self.assertContains(programme,"Sunday 14<sup>th</sup>")
+        self.assertContains(programme,"Saturday 14<sup>th</sup>")
