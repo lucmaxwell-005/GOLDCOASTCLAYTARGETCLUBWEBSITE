@@ -56,6 +56,24 @@ The original machine uses a local package directory under work/committee-deps.
 Run `python committee/manage.py test desk` from the root for isolated tests.
 The original static preview and verification commands still target site/ only.
 
+### Visual review
+
+The Django edition serves committee/club.css after the original theme styles.
+Compare it with 1e368bd for visual changes and with the preservation tag for
+public functionality. The crest, photographs, menu structure and wording from
+1e368bd are retained. Check both slides, the voucher link, keyboard focus,
+body text and the active navigation item. The committee interface is unchanged.
+
+Local Chromium checks covered Home, Contact, Newsletter, Saturday practice,
+Membership Forms, History and New Shooters at 320, 390, 768, 1024 and 1280px
+with external requests blocked. No horizontal page overflow was observed.
+Both carousel slides fit and the mobile menu opened at 390px. The committee
+suite passed nine tests. Independent workflow review is still due.
+
+For a disposable review, point CLUB_DATA to a new private temporary directory
+and set CLUB_NO_BROWSER=1 before running committee/start.py. Use that directory's
+open.html for first setup. Do not share the setup URL or any stored data.
+
 The Django trial reads site/ without overwriting it. The new header and icon
 use the transparent Im2 artwork extracted from the supplied Stubby Cool PDF
 and converted to PNG. The complete print artwork stays outside the repository.

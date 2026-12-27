@@ -109,6 +109,7 @@ def render(source, route, published):
     if slug and (revision := published.get("page:" + slug)):
         source = apply_copy(slug, revision)
     source = source.replace(LOGO, "/club-logo.png")
+    source = source.replace("</head>", '<link rel="stylesheet" href="/club.css">\n</head>', 1)
     source = re.sub(r'/wp-content/uploads/2023/10/cropped-logo_small-1-\d+x\d+\.png',
                     '/club-logo.png', source)
     for name, original in DOCS.items():
@@ -133,6 +134,8 @@ def render(source, route, published):
 
 
 def public(request, path=""):
+    if path == "club.css":
+        return FileResponse((settings.ROOT / path).open("rb"), content_type="text/css")
     if path == "club-logo.png":
         return FileResponse((settings.ROOT / "club-logo.png").open("rb"), content_type="image/png")
     if match := re.fullmatch(r"club-files/(\d{1,14})\.pdf", path):

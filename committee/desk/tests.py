@@ -43,6 +43,7 @@ class DeskTests(TestCase):
             path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
             response = self.web.get(path)
             self.assertContains(response,"/club-logo.png")
+            self.assertContains(response,'href="/club.css"',count=1)
             self.assertNotContains(response,LOGO)
         for file in SITE.rglob("*.pdf"):
             response = self.web.get("/" + file.relative_to(SITE).as_posix())
@@ -50,6 +51,10 @@ class DeskTests(TestCase):
             response.close()
         self.assertEqual(self.web.get("/archive/inventory.json").status_code,404)
         self.assertEqual(self.web.get("/work/committee/secret").status_code,404)
+        css = self.web.get("/club.css")
+        self.assertEqual(css.status_code, 200)
+        self.assertEqual(css["Content-Type"], "text/css")
+        css.close()
 
     def test_permissions(self):
         self.assertEqual(self.web.get("/committee/").status_code,404)

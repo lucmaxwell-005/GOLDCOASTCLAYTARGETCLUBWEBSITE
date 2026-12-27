@@ -1,0 +1,99 @@
+/* Finishing details for the committee edition. Leave Enfold's grid in charge. */
+#top {
+    --club-ink: #172f51;
+    --club-wine: #941d38;
+    --club-gold: #f5c346;
+}
+
+/* Leave a little white space above and below the crest. */
+#top #header .logo img { transform: scale(.88); }
+#top #header_main_alternate,
+#top #header_main_alternate .main_menu { background-color: var(--club-ink); }
+#top #header_main_alternate .av-main-nav > li > a {
+    background-color: var(--club-ink);
+    color: #fff;
+    font-weight: 600;
+}
+#top #header_main_alternate .av-main-nav > li:is(.current-menu-item, :hover, :focus-within) > a {
+    box-shadow: inset 0 -3px var(--club-gold);
+}
+#top #header_main_alternate .avia-menu-fx { background: var(--club-gold); }
+#top a:focus-visible { outline: 3px solid #be6812; outline-offset: 3px; }
+#top #header_main_alternate a:focus-visible { outline-color: var(--club-gold); outline-offset: -4px; }
+
+/* Shade the caption side of the photograph, leaving the rest of the range visible. */
+#top.home .avia-slideshow .caption_fullwidth.caption_left {
+    background: linear-gradient(90deg, rgba(10,22,38,.78), rgba(10,22,38,.53) 32%, transparent 69%);
+}
+#top .avia-slideshow .slideshow_caption .avia-caption-title {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: clamp(23px, 2.65vw, 38px);
+    line-height: 1.14;
+    margin-bottom: 10px;
+}
+#top .avia-slideshow .slideshow_caption .avia-caption-content p {
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 0;
+}
+#top .avia-slideshow .slideshow_caption .avia-slideshow-button {
+    border-width: 2px;
+    border-radius: 4px;
+    margin-top: 16px;
+}
+
+/* A tear-off edge on the one voucher link beneath the slides. */
+#top #main .avia-button-center a.avia-button[href*=".vouchercart.com/"] {
+    padding: 19px 46px;
+    max-width: 100%;
+    background: var(--club-wine);
+    border: 0;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: .035em;
+    font-weight: 600;
+    text-wrap: balance;
+}
+#top #main .avia-button-center a.avia-button[href*=".vouchercart.com/"]:hover {
+    background: #76142d;
+}
+#top #main .avia-button-center a.avia-button[href*=".vouchercart.com/"]::after {
+    content: "";
+    position: absolute;
+    right: 19px;
+    inset-block: 0;
+    border-left: 1px dashed #ffffff9c;
+    width: 0;
+}
+#top .main_color .av-special-heading .av-special-heading-tag {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--club-ink);
+}
+#top .main_color .avia_textblock p {
+    font-size: 16px;
+    line-height: 1.65;
+}
+@media (max-width: 767px) {
+    #top.home .avia-slideshow .caption_fullwidth.caption_left {
+        background: linear-gradient(90deg, rgba(9,20,34,.72), rgba(9,20,34,.32));
+    }
+    #top .avia-slideshow .slideshow_caption .avia-caption-title {
+        font-size: clamp(17px, 5vw, 24px);
+        margin-bottom: 5px;
+    }
+    #top .avia-slideshow .slideshow_caption .avia-caption-content p {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+    #top .avia-slideshow .slideshow_caption .avia-slideshow-button {
+        margin-top: 9px;
+        padding: 8px 12px;
+    }
+    #top #main .avia-button-center a.avia-button[href*=".vouchercart.com/"] {
+        padding: 14px 30px;
+        font-size: 13px;
+    }
+}
