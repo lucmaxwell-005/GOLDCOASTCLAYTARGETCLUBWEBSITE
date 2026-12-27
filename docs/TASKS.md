@@ -6,10 +6,20 @@
 |---|---|---|---|
 | R1 | ChatGPT draft ready | Tagged reference and initial feedback | [Requirements](REQUIREMENTS.md) separates evidence, proposals and unanswered decisions |
 | A1 | ChatGPT draft ready | R1 | [Architecture](ARCHITECTURE.md) compares three approaches and defines system boundaries and failure cases |
-| A2 | Claude ready | R1 and A1 exact commit | Independent written review of gaps, alternatives and scenario coverage. Cite IDs, evidence and assumptions. No repository edits |
-| R2 | ChatGPT next | A2 | Consolidate findings into a short club decision sheet. Assign an owner and consequence to each unresolved launch question |
+| A2 | Claude complete | 502fad3 | Independent written review of gaps, alternatives and scenario coverage. Cite IDs, evidence and assumptions. No repository edits |
+| R2 | ChatGPT complete, [blank sheet](COMMITTEE.pdf) | A2 | Consolidate findings into a short club decision sheet. Assign an owner and consequence to each unresolved launch question |
 | R3 | Lucas and club pending | R2 | Confirm launch scope, current content, operational rules, data handling, budget and who can approve each |
 | A3 | ChatGPT pending | R3 and authorised provider evidence | Compare feasible options against agreed scenarios, cost and exit plan. Claude checks evidence before Lucas selects an approach |
+
+### A3 comparison sequence after R3
+
+1. Lucas obtains written provider acceptance for the actual club activities, including
+   any relevant sales, before selection or spending. Document scope and exclusions privately.
+2. ChatGPT prepares equivalent trials for two content platforms and, only if
+   a pilot is approved, two booking products. Use the scenarios in ARCHITECTURE.md.
+3. Compare verified AUD quotes, tax basis, annual renewals, transaction costs,
+   support, volunteer hours and exit costs. Claude reviews evidence and missing
+   results. No purchase, account creation or real bookings without fresh authority.
 
 The lead maintains shared files. No live integration, purchase or implementation is part of these tasks.
 

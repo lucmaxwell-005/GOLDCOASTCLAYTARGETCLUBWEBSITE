@@ -1,9 +1,18 @@
 # Gold Coast Clay Target Club — website preservation
 
 Authorised recovery of the existing public website for migration away from the
-closing host. The current task preserves the site's appearance, wording,
+closing host. The preserved reference retains the site's appearance, wording,
 navigation, documents and external service links. Future redesign and new
 features require a separate brief.
+
+## Current planning phase
+
+Start with the [fillable committee sheet](docs/COMMITTEE.pdf), [requirements](docs/REQUIREMENTS.md),
+[architecture options](docs/ARCHITECTURE.md) and [tasks](docs/TASKS.md).
+Keep answers private. The reference tag is `preservation-reference-2026-12`.
+No new platform, release or spending is approved.
+
+## Recovery and verification
 
 Start with [the restoration notes](docs/RESTORATION.md). The source inventory and
 checksums are in [archive/inventory.json](archive/inventory.json). Read

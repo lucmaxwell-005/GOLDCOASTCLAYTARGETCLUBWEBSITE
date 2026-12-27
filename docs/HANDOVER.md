@@ -35,7 +35,7 @@ assessment covers a static public copy. Production approval is separate.
    reviewed commit. Prioritise the 27 dated fallback pages, unlinked uploads
    and any newsletter after December 2025–January 2026. Report differences
    before altering the copy. No private backend was recovered.
-3. Only Lucas can approve a permanent reference tag. Keep future work on a
+3. Lucas approved the tag `preservation-reference-2026-12` at the reviewed commit. Keep future work on a
    separate branch. Merging, launch, DNS changes and redesign require separate
    approval.
 

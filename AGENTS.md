@@ -1,6 +1,11 @@
 # Gold Coast Clay Target Club website preservation
 
-Current scope: reproduce the authorised existing public website as closely as
+On codex/requirements-architecture the authorised scope is planning only.
+Read docs/TASKS.md, REQUIREMENTS.md and ARCHITECTURE.md under docs. Use synthetic
+examples. Keep completed committee sheets, credentials and private exports out
+of Git. No implementation, supplier contact, spending or launch is authorised.
+
+Preservation scope: reproduce the authorised existing public website as closely as
 possible. Preserve wording, appearance, routes, newsletters, documents and
 external service links. Design changes, new bookings and production cutover
 require a further user prompt.
