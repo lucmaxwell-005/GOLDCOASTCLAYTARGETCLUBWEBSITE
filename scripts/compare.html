@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCCTC · Media sizing review</title>
+<style>
+body { margin:0; font:14px system-ui; color:white }
+iframe, #guides { position:fixed; inset:0; width:100%; height:100%; border:0 }
+#guides { pointer-events:none; overflow:hidden }
+#guides div { position:absolute; display:grid; place-items:center; overflow:hidden;
+  background:repeating-linear-gradient(135deg,#16474b 0 10px,#1b5054 10px 20px);
+  outline:2px dashed white; outline-offset:-4px; text-align:center }
+#guides .gap { background:#843f21 }
+#guides span { padding:5px; background:#102729; border-radius:4px }
+aside { position:fixed; bottom:8px; right:8px; max-width:calc(100% - 32px);
+  background:#102729; padding:8px; border-radius:8px; box-shadow:0 2px 12px #0004 }
+select,button { font:inherit; padding:6px; border:0; border-radius:4px }
+button { background:#ffd08b; cursor:pointer }
+output { display:block; margin-top:5px; font-size:12px }
+</style>
+<iframe title="Recovered site" src="/contact/"></iframe>
+<div id="guides" aria-hidden="true"></div>
+<aside>
+  <select aria-label="Jump to page">
+    <option value="/contact/">Contact</option><option value="/">Home</option>
+    <option value="/newsletter/">Newsletter</option><option value="/history/">History</option>
+  </select>
+  <button aria-pressed="true">Hide placeholders</button>
+  <output></output>
+</aside>
+<script>
+const frame = document.querySelector('iframe')
+const panel = document.querySelector('#guides')
+const toggle = document.querySelector('button')
+const statusLine = document.querySelector('output')
+const menu = document.querySelector('select')
+let previous
+menu.onchange = () => { frame.src = menu.value }
+toggle.onclick = () => {
+  panel.hidden = !panel.hidden
+  toggle.textContent = panel.hidden ? 'Show placeholders' : 'Hide placeholders'
+  toggle.setAttribute('aria-pressed', String(!panel.hidden))
+  draw()
+}
+function draw() {
+  const doc = frame.contentDocument
+  const boxes = []
+  let collapsed = 0
+  if (doc) {
+    menu.value = doc.location.pathname
+    for (const el of doc.querySelectorAll('img,.gcctc-preserved-map')) {
+      const map = !el.matches('img')
+      const failed = !map && el.complete && !el.naturalWidth
+      const r = el.getBoundingClientRect()
+      if (!r.width || !r.height) {
+        if (failed) collapsed++
+        continue
+      }
+      if (r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) continue
+      if (el.checkVisibility && !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue
+      const x = Math.max(0,r.left) + (Math.min(innerWidth,r.right)-Math.max(0,r.left))/2
+      const y = Math.max(0,r.top) + (Math.min(innerHeight,r.bottom)-Math.max(0,r.top))/2
+      const hit = doc.elementFromPoint(x,y)
+      if (!el.contains(hit) && !el.parentElement.contains(hit)) continue
+      const label = map ? 'Map fallback' : failed ? 'Image unavailable' :
+        el.complete ? 'Image guide' : 'Loading'
+      boxes.push([label,Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),map || failed])
+    }
+  }
+  const key = JSON.stringify(boxes)
+  if (key !== previous) {
+    previous = key
+    panel.replaceChildren()
+    for (const [label,x,y,w,h,gap] of boxes) {
+      const box = document.createElement('div')
+      if (gap) box.className = 'gap'
+      Object.assign(box.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})
+      const caption = document.createElement('span')
+      caption.textContent = label+' · '+w+' × '+h+' px'
+      box.append(caption)
+      panel.append(box)
+    }
+  }
+  statusLine.textContent = doc ? innerWidth+' × '+innerHeight+' · '+boxes.length+
+    ' visible guides · '+collapsed+' zero-size failures' : 'External page · choose a local page'
+}
+frame.onload = draw
+setInterval(draw,150)
+</script>
+</html>
