@@ -1,3 +1,22 @@
+# F2 and F3 follow-up
+
+From 848f732847f16957e03c0f422f618343c15fc215, changed only the generated
+Contact map label through prepare.py. Chrome at 1280 x 900 and 390 x 844
+confirmed 640 x 250 and 195 x 250 boxes. The label fit on one and two lines
+respectively. The destination, target and rel were retained. No link was opened.
+
+F3 used fresh Chrome contexts on local Contact with external traffic restricted
+to read-only Facebook and CDN requests. The plugin document returned HTTP 200
+and the club name was present at both widths. The local SDK warned about its
+age. Substituting the original live en_US loader in memory removed the warning
+but did not resolve F6. No loader change was made. No social actions were taken.
+
+F6: the 500px iframe was clipped by overflow-hidden footer wrappers measuring
+241.89px desktop and 331.5px mobile. The page itself did not overflow. This
+also occurred with the live loader. The comparison did not establish historical
+rendering or test other browsers. Do not treat a successful response as proof
+of full visibility. A responsive change needs review against preservation scope.
+
 # Independent review and legacy notice follow-up - 27 December 2026
 
 Claude reviewed 0001b05b326d36c299485f3ad03c5c05b45d1dc7 and reported pass

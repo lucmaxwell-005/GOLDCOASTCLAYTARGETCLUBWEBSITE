@@ -93,6 +93,9 @@ def main():
             txt=re.sub(r'<script\b[^>]*\bid=[\"\']av_googlemaps_framework_globals[\"\'][^>]*>.*?</script>','',txt,flags=re.S|re.I)
             def map_fallback(match):
                 anchor=match.group(2)
+                # The static fallback is always visible, regardless of visitor preferences.
+                anchor=anchor.replace('Maps were disabled by the visitor on this site. Click to open the map in a new window.',
+                                      'Open location in Google Maps ↗')
                 anchor=re.sub(r'\sclass=[\"\'][^\"\']*[\"\']','',anchor,count=1)
                 # Match the archived Contact CSS without activating the theme's map loader.
                 return '<div class="gcctc-preserved-map" style="width:50%;margin-left:25%;height:250px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;background:#f8f8f8;padding:20px;">'+anchor+'</div>'

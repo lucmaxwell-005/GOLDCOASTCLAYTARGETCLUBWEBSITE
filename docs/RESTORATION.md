@@ -24,7 +24,10 @@ One public archive response (Contact) has the old host's embedded Google Maps
 browser key removed. Its raw bytes are retained locally in Git metadata, outside
 tracked source; `source_response_sha256` records the raw hash and `redactions`
 explains the omission. The ordinary archive hash checks the redacted copy.
-The existing link opening Google Maps is retained. An embedded map on a new
+The existing link opening Google Maps is retained. With Lucas's approval, the
+always-visible fallback now reads "Open location in Google Maps ↗" in place of
+the theme's visitor-disabled message. The original words remain in the archive.
+The destination, new-tab behaviour and centred half-width layout are unchanged. An embedded map on a new
 domain needs club-controlled Maps configuration in a later deployment phase.
 
 The crawler follows public sitemaps and page/document/asset references. It does
