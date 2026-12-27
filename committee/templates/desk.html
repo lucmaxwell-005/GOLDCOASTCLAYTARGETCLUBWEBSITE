@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
+{% if undo %}<form class="sub" method="post" action="/committee/undo/">{% csrf_token %}<button name="published" value="{{ undo }}">Undo last publication</button></form>{% endif %}
 <div class="tag">Local edition</div><h1>Club updates</h1>
 <p class="sub">Signed in as {{ user.username }}. Publishing changes only this computer’s copy.</p>
 {% if drafts %}<section class="panel sub"><h2>Saved drafts</h2>
 {% for rev in drafts %}<div class="row"><a href="/committee/review/{{ rev.pk }}/">{{ rev.title }}</a><small>{{ rev.author }} · {{ rev.created|date:"j M, g:i a" }}</small></div>{% endfor %}</section>{% endif %}
+{% if alerts %}<div class="errorlist">Template changed. Restore the previous source before editing {{ alerts|join:", " }}. Saved text remains in history.</div>{% endif %}
 <div class="grid">
+<section class="panel"><h2>Club details &amp; hours</h2><p>Update public contacts, captains and practice times.</p><a class="btn" href="/committee/edit/?key=details">Edit club details</a></section>
+<section class="panel"><h2>Shooting programme</h2><p>Add, copy or cancel events by date.</p><a class="btn" href="/committee/edit/?key=programme">Manage events</a></section>
 <section class="panel"><h2>Club notice</h2>
 {% if notice %}<p class="new"><b>{{ notice.title }}</b><br>{{ notice.body|truncatechars:130 }}</p><a href="/committee/review/{{ notice.pk }}/">Manage notice</a>
 {% else %}<p>Post a closure, change of hours or announcement across the website.</p>{% endif %}
@@ -17,7 +21,7 @@
 {% for key,title in pages.items %}<div class="row"><a href="/committee/edit/?key=page:{{ key }}">{{ title }}</a><span aria-hidden="true">→</span></div>{% endfor %}</section>
 <div class="stack" style="align-content:start"><section class="panel"><h2>Forms &amp; programmes</h2>
 <p>Replace a linked PDF without losing the original download.</p>
-{% for name,path in files.items %}<div class="row"><a href="/committee/edit/?key=file:{{ name|urlencode }}">{{ name }}</a></div>{% endfor %}</section>
+{% for name,path in files.items %}<div class="row"><a href="/committee/edit/?key=file:{{ name|urlencode }}">{{ path }}</a></div>{% endfor %}</section>
 <section class="panel"><h2>Recent activity</h2>
 {% for rev in recent %}<div class="row"><a href="/committee/review/{{ rev.pk }}/">{{ rev.title }}</a><small>{% if rev.withdrawn %}Removed{% elif rev.live %}Published{% else %}Draft{% endif %} · {{ rev.author }} · {{ rev.created|date:"j M, g:i a" }}</small></div>{% empty %}<p>Published changes will appear here.</p>{% endfor %}
 </section></div></div>

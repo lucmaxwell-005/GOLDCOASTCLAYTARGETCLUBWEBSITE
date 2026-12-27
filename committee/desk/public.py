@@ -11,6 +11,8 @@ from django.conf import settings
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.views.static import serve
 from .models import Revision
+from .structured import shared, FILES
+from django.utils.text import slugify
 
 SITE = settings.SITE
 LOGO = "/wp-content/uploads/2023/10/GCGClogo-203x300.jpg"
@@ -77,9 +79,25 @@ def page(slug):
     return source, {prefix + k: v for k, v in Blocks(source).items.items()}
 
 
+class TemplateMismatch(Exception):
+    pass
+
+
+def mismatches():
+    return {r.key for r in Revision.objects.filter(key__startswith="page:").defer("pdf")
+            if r.body and json.loads(r.body).keys() - page(r.key.split(":")[1])[1].keys()}
+
+
+def issues_for(published):
+    return sorted((v for k,v in published.items() if k.startswith("issue:")),
+                  key=lambda r:r.issue_month or r.created.strftime("%Y-%m"), reverse=True)
+
+
 def apply_copy(slug, revision):
     source, blocks = page(slug)
     values = json.loads(revision.body)
+    if values.keys() - blocks.keys():
+        raise TemplateMismatch(slug)
     for pos in reversed(blocks):
         if pos not in values:
             continue
@@ -108,6 +126,7 @@ def render(source, route, published):
     slug = ROUTES.get(route)
     if slug and (revision := published.get("page:" + slug)):
         source = apply_copy(slug, revision)
+    source = shared(source, route, published)
     source = source.replace(LOGO, "/club-logo.png")
     source = source.replace("</head>", '<link rel="stylesheet" href="/club.css">\n</head>', 1)
     source = re.sub(r'/wp-content/uploads/2023/10/cropped-logo_small-1-\d+x\d+\.png',
@@ -117,7 +136,7 @@ def render(source, route, published):
             source = source.replace('href="' + original + '"', 'href="' + document_url(r) + '"')
             source = source.replace("href='" + original + "'", "href='" + document_url(r) + "'")
     if route == "/newsletter/":
-        issues = [v for k, v in published.items() if k.startswith("issue:")]
+        issues = issues_for(published)
         if issues:
             source = source.replace(ISSUE, document_url(issues[0]))
             links = "".join(f'<li><a href="{document_url(i)}">{escape(i.title)}</a></li>' for i in issues)
@@ -125,6 +144,14 @@ def render(source, route, published):
             source = source.replace("Click here for our lastest newsletter</p>",
                                     f'Latest issue · {escape(issues[0].title)}</p>')
             source = source.replace("</main>", f'<h2>Newsletter archive</h2><ul>{links}{archive}</ul></main>', 1)
+    for filename, label in FILES.items():
+        r = published.get("file:" + filename)
+        href = document_url(r) if r else DOCS[filename]
+        source = re.sub(r'<a href="' + re.escape(href) + r'"[^>]*>.*?</a>',
+                        lambda _: f'<a class="club-download" href="{href}">{escape(r.title if r else label)}</a>',
+                        source, flags=re.S)
+    if route == "/newsletter/":
+        source = re.sub(r'<img[^>]+NEWSLETTER-300x112.jpg[^>]*>', '<span class="club-download">Read newsletter</span>',source)
     if notice := published.get("notice"):
         banner = ('<aside style="background:#163765;color:white;padding:16px 0;overflow-wrap:anywhere">'
                   '<div class="container"><b style="color:#ffdc56">' + escape(notice.title) +
@@ -134,16 +161,23 @@ def render(source, route, published):
 
 
 def public(request, path=""):
+    try:
+        return serve_public(request,path)
+    except TemplateMismatch:
+        return HttpResponse("Page temporarily unavailable. Committee review required.",status=503)
+
+
+def serve_public(request, path):
     if path == "club.css":
         return FileResponse((settings.ROOT / path).open("rb"), content_type="text/css")
     if path == "club-logo.png":
-        return FileResponse((settings.ROOT / "club-logo.png").open("rb"), content_type="image/png")
+        return FileResponse((settings.ROOT / "crest.png").open("rb"), content_type="image/png")
     if match := re.fullmatch(r"club-files/(\d{1,14})\.pdf", path):
         r = Revision.objects.filter(pk=int(match[1]), live=True, pdf__isnull=False).first()
         if not r or r.key not in current():
             raise Http404
         response = HttpResponse(bytes(r.pdf), content_type="application/pdf")
-        response["Content-Disposition"] = f'attachment; filename="club-{r.pk}.pdf"'
+        response["Content-Disposition"] = f'attachment; filename="{slugify(r.title) or r.pk}.pdf"'
         return response
     if path == "assets/search-index.json":
         published = current()
@@ -152,6 +186,11 @@ def public(request, path=""):
             slug = ROUTES.get(item["url"])
             if slug and (r := published.get("page:" + slug)):
                 item["text"] = search_text(apply_copy(slug, r))
+            if "details" in published or "programme" in published:
+                route = item["url"]
+                if slug or route == "/2023-corporate/":
+                    base = apply_copy(slug,r) if slug and (r:=published.get("page:"+slug)) else page(slug)[0]
+                    item["text"] = search_text(shared(base,route,published))
             if item["url"] == "/newsletter/":
                 item["text"] += " " + " ".join(v.title for k,v in published.items() if k.startswith("issue:"))
             if item["url"] == "/" and "notice" in published:

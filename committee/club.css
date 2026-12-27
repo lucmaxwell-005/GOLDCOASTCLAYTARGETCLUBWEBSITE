@@ -43,9 +43,9 @@
     margin-top: 16px;
 }
 
-/* A tear-off edge on the one voucher link beneath the slides. */
+/* Voucher link below the slides. */
 #top #main .avia-button-center a.avia-button[href*=".vouchercart.com/"] {
-    padding: 19px 46px;
+    padding: 19px 32px;
     max-width: 100%;
     background: var(--club-wine);
     border: 0;
@@ -58,14 +58,6 @@
 }
 #top #main .avia-button-center a.avia-button[href*=".vouchercart.com/"]:hover {
     background: #76142d;
-}
-#top #main .avia-button-center a.avia-button[href*=".vouchercart.com/"]::after {
-    content: "";
-    position: absolute;
-    right: 19px;
-    inset-block: 0;
-    border-left: 1px dashed #ffffff9c;
-    width: 0;
 }
 #top .main_color .av-special-heading .av-special-heading-tag {
     text-transform: none;
@@ -96,4 +88,30 @@
         padding: 14px 30px;
         font-size: 13px;
     }
+}
+
+#top .main_color .avia_textblock :is(h1,h2,h3) {
+    color: var(--club-ink);
+    text-transform: none;
+    letter-spacing: normal;
+}
+#top .main_color .program td { color: #233749; overflow-wrap: anywhere; }
+#top .main_color .program { width: 100%; }
+#top #main .avia-button { border-radius: 4px; }
+#top #main .avia-button.avia-color-theme-color,
+#top #main .club-download {
+    background-color: var(--club-wine);
+    color: white;
+    border-radius: 4px;
+}
+#top #main .club-download {
+    display: inline-block;
+    padding: 14px 21px;
+    font-weight: 600;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+#top #main .club-download:hover { text-decoration: underline; }
+@media (min-width: 990px) and (max-width: 1120px) {
+    #top #header_main_alternate .av-main-nav > li > a { padding-inline: 7px; }
 }

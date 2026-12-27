@@ -2,16 +2,20 @@
 {% block content %}
 <div class="narrow stack"><a href="/committee/">← Club updates</a>
 <section class="panel"><div class="tag">{% if active %}Current version{% elif item.withdrawn %}Removed{% elif item.live %}Earlier version{% else %}Draft review{% endif %}</div>
-<h1>{{ item.title }}</h1><p>{{ item.author }} · {{ item.created|date:"j M Y, g:i a" }}</p>
-{% if not item.withdrawn %}
+<h1>{{ item.title }}</h1><p>Written by {{ item.author }}{% if item.publisher %} · Published by {{ item.publisher }}{% endif %} · {{ item.created|date:"j M Y, g:i a" }}</p>
+{% if mismatch %}<div class="errorlist">Page template changed. Restore the original template before publishing.</div><pre style="white-space:pre-wrap">{{ item.body }}</pre>
+{% elif not item.withdrawn %}
+<p><a target="_blank" rel="noopener" href="/committee/preview/{{ item.pk }}/">Preview page in a new tab ↗</a> · Static layout only, links and scripts disabled</p>
 {% if kind == "notice" %}<p class="preview new">{{ item.body }}</p>
-{% elif kind == "page" %}{% for old,new in changes %}<div class="row"><div><small>Before</small><p>{{ old }}</p><small>After</small><p class="preview new">{{ new }}</p></div></div>{% empty %}<p>No text changes from the comparison version.</p>{% endfor %}
+{% elif table %}{{ table|safe }}
+{% elif kind == "page" or kind == "details" %}{% for old,new in changes %}<div class="row"><div><small>Before</small><p>{{ old }}</p><small>After</small><p class="preview new">{{ new }}</p></div></div>{% empty %}<p>No text changes from the comparison version.</p>{% endfor %}
 {% else %}<a href="/committee/download/{{ item.pk }}/">Download PDF to review</a>{% endif %}
 <form method="post" class="actions">{% csrf_token %}<input type="hidden" name="version" value="{{ version }}">
-{% if active %}<button class="remove" name="action" value="withdraw">Remove from local site</button>
+{% if stale %}<label><input type="checkbox" name="confirm" value="yes"> I reviewed this older draft and want to replace the current version.</label>{% endif %}
+{% if active %}<button class="remove" name="action" value="withdraw">{% if kind == "page" or kind == "details" or kind == "programme" or kind == "file" %}Revert to original content{% else %}Remove from local site{% endif %}</button>
 {% else %}<button name="action" value="publish">{% if item.live %}Restore this version{% else %}Publish to local site{% endif %}</button>{% endif %}
 {% if not item.live %}<button name="action" class="remove" value="discard">Discard draft</button>{% endif %}
-<a href="/committee/edit/?key={{ item.key|urlencode }}">{% if kind == 'file' or kind == 'issue' %}Replace PDF{% else %}Edit latest version{% endif %}</a>
+<a href="/committee/edit/?key={{ item.key|urlencode }}{% if not item.live %}&amp;resume={{ item.pk }}{% endif %}">{% if kind == 'file' or kind == 'issue' %}Replace PDF{% else %}{% if item.live %}Edit published version{% else %}Continue this draft{% endif %}{% endif %}</a>
 </form>{% endif %}</section>
 <section class="panel"><h2>Version history</h2>
 {% for rev in history %}<div class="row"><a href="/committee/review/{{ rev.pk }}/">{{ rev.title }}</a><small>#{{ rev.pk }} · {% if rev.withdrawn %}Removed{% elif rev.live %}Published{% else %}Draft{% endif %} · {{ rev.author }} · {{ rev.created|date:"j M, g:i a" }}</small></div>{% endfor %}</section></div>

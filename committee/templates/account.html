@@ -4,7 +4,8 @@
 {% if team %}<section class="panel"><h1>Committee access</h1>
 <p>Editors can update and publish local content. Only administrators can manage accounts.</p>
 {% for person in team %}<div class="row"><b>{{ person.username }}</b>
+{% if person != user %}<a href="?reset={{ person.pk }}">Reset password</a>{% endif %}
 {% if person.is_superuser %}Administrator{% else %}<form method="post">{% csrf_token %}<button name="toggle" value="{{ person.pk }}">{% if person.is_active %}Disable access{% else %}Restore access{% endif %}</button></form>{% endif %}</div>{% endfor %}</section>{% endif %}
-<div class="panel"><h2>{% if first %}Create your first administrator{% elif team %}Add an editor{% else %}Change password{% endif %}</h2>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save account</button></form></div></div>
+<div class="panel"><h2>{% if target %}Reset password for {{ target.username }}{% elif first %}Create your first administrator{% elif team %}Add a team member{% else %}Change password{% endif %}</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}{% if team %}<label><input type="checkbox" name="administrator" value="yes"> Make administrator</label>{% endif %}<button>{% if first or team %}Save account{% elif target %}Reset password{% else %}Change password{% endif %}</button></form></div></div>
 {% endblock %}

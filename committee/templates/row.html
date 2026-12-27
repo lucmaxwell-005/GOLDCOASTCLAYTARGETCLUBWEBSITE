@@ -1,0 +1,2 @@
+<details class="event" {% if event.errors %}open{% endif %}><summary><time>{{ event.date.value|default:"New event" }}</time> {{ event.time.value|default:"" }} {{ event.title.value|default:"" }} {% if event.cancelled.value %} · Cancelled{% endif %}</summary>
+{{ event.as_div }}</details>

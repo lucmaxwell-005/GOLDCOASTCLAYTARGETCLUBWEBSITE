@@ -104,7 +104,7 @@ class DeskTests(TestCase):
         self.assertFalse(Revision.objects.exists())
 
     def test_page_updates_search_and_concurrency(self):
-        for slug in PAGES:
+        for slug in PAGES.keys()-{"club-shooting-programme"}:
             key = "page:"+slug
             pos = next(iter(page(slug)[1]))
             change = {pos:"Sample unique "+slug}
@@ -133,3 +133,57 @@ class DeskTests(TestCase):
         self.assertEqual(self.staff.get("/committee/").status_code,302)
         client.post("/committee/team/", {"toggle":self.editor.pk})
         self.assertEqual(self.staff.get("/committee/").status_code,302)
+
+    def test_editor_drafts_and_stale_recovery(self):
+        r = self.draft("notice",title="Unfinished",body="Private text")
+        other = get_user_model().objects.create_user("other")
+        self.staff.force_login(other)
+        form=self.staff.get("/committee/edit/?key=notice")
+        self.assertNotContains(form,"Private text")
+        self.assertContains(form,"Draft by test-editor")
+        self.action(self.draft("notice",r.pk,title="Public",body="Public text"),"publish")
+        self.assertEqual(self.staff.post(f"/committee/review/{r.pk}/",{"version":Revision.objects.first().pk,"action":"publish"}).status_code,409)
+        self.assertContains(self.staff.get(f"/committee/edit/?key=notice&resume={r.pk}"),"Private text")
+
+    def test_mismatch_is_visible(self):
+        Revision.objects.create(key="page:home",title="Home",body='{"old-template":"Keep me"}',live=True)
+        self.assertEqual(self.web.get("/").status_code,503)
+        self.assertContains(self.staff.get("/committee/"),"Template changed")
+
+    def test_club_details(self):
+        fields=dict(contact="Test Person",email="example@example.org",address="Test Street",
+                    phone="00000000",visitors="Example hours",captains="Test Captain")
+        self.action(self.draft("details",**fields),"publish")
+        for route in ["/contact/","/2023-corporate/"]:
+            response=self.web.get(route)
+            self.assertContains(response,"Test Person")
+            self.assertNotContains(response,"BradPark-300")
+        self.assertContains(self.web.get("/"),"Test Captain")
+        self.assertContains(self.web.get("/practicevisitors/"),"Example hours")
+
+    def test_programme(self):
+        fields={"form-TOTAL_FORMS":1,"form-INITIAL_FORMS":0,"form-0-date":"2027-01-10",
+                "form-0-time":"9 am","form-0-title":"Example day","form-0-cancelled":"on"}
+        self.action(self.draft("programme",**fields),"publish")
+        response=self.web.get("/club-shooting-programme/")
+        self.assertContains(response,"Example day")
+        self.assertContains(response,"Cancelled")
+        self.assertNotContains(response,"2023/24 GOLD")
+        self.assertContains(self.web.get("/assets/search-index.json"),"Example day")
+
+    def test_issue_order_and_download_name(self):
+        latest=self.action(self.draft("issue",title="April issue",month="2027-04",pdf=sample()),"publish")
+        self.action(self.draft("issue",title="March issue",month="2027-03",pdf=sample()),"publish")
+        self.assertContains(self.web.get("/newsletter/"),"Latest issue · April issue")
+        self.assertIn("april-issue.pdf",self.web.get(f"/club-files/{latest.pk}.pdf")["Content-Disposition"])
+
+    def test_private_preview_and_undo(self):
+        draft=self.draft("notice",title="Test preview",body="Preview only")
+        path=f"/committee/preview/{draft.pk}/"
+        self.assertContains(self.staff.get(path),"Preview only")
+        self.assertIn("sandbox",self.staff.get(path)["Content-Security-Policy"])
+        self.assertEqual(self.web.get(path).status_code,404)
+        self.assertNotContains(self.web.get("/"),"Preview only")
+        post=self.action(draft,"publish")
+        self.staff.post("/committee/undo/",{"published":post.pk})
+        self.assertNotContains(self.web.get("/"),"Preview only")

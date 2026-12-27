@@ -23,29 +23,41 @@ after the first account is created or when the server restarts.
 
 ## Committee tasks
 
-1. In **Team**, the administrator can add individual editors and disable their
-   access. Editors can review and publish all drafts. Give each person a unique
-   temporary password privately and have them change it using **Password**.
-   This trial does not support remote access, email invitations or MFA.
-2. **Write notice** publishes one announcement across the site. Open its
-   current version to remove it. There is no automatic expiry.
-3. **Website information** edits text in 12 key pages, including Home, Saturday
-   practice, Contact and the programme. The fields follow the page in order.
-   Linked text, header, footer and formatting remain protected. A paragraph
-   with different styles may appear as multiple fields.
-4. **Upload newsletter** takes an issue name and a public PDF up to 12 MB.
-   The most recently published issue becomes the main newsletter download.
-   Earlier published issues and the previous reference issue remain linked.
-   Replacing or restoring an issue brings it to the front.
-5. **Forms & programmes** replaces the download behind an existing link.
-   Its original URL and link wording stay intact in the reference copy.
-   Check year-specific public labels before using any replacement.
-6. **Save draft & review** opens the text comparison or PDF download. Check
-   the content, then use **Publish to local site**. Refresh the public tab.
-   **Recent activity** and **Version history** provide access to prior versions.
-   Removing an override restores the original page or file. Published files
-   may remain accessible at older URLs. Upload only approved public material.
-   PDF structure checks do not replace a content or malware review.
+1. **Team** lets an administrator create editors or a second trusted administrator,
+   disable editors and reset another user's password. Each person changes their own
+   password under **Password**. Use test accounts only. No public access or MFA.
+2. **Edit club details** changes the public contact, phone, email, map address,
+   captains and practice hours. Leave hours blank to keep the base copy. Check
+   Contact, Corporate, New Shooters and both practice pages after a change.
+   The supplied details are historical. Verify them before any release.
+3. **Manage events** opens the recovered programme as rows. Filter by date or
+   title. Expand a row to edit, mark cancelled or tick Delete. Copy a year into
+   an unused year, then check weekdays, leap dates and cancellations before
+   saving. Dates sort on save. Up to 300 rows. No dates are confirmed by copying.
+4. **Write notice** posts one site-wide message. Remove it manually when it expires.
+   Use **Website information** for other text. Clearing a field removes its text.
+5. **Upload newsletter** requires an issue name, issue month and public PDF
+   up to 25 MB. The newest month leads. Ties use publication order. Legacy
+   uploads without a month use their publication month until corrected.
+   **Forms & programmes** changes the PDF and public link label.
+   Never upload completed forms. PDF parsing is not a malware scan.
+6. **Save draft & review** then **Preview page** for a static page view without
+   scripts or working links. Download PDFs separately to check contents.
+   Editing starts from published content. Open a draft explicitly to continue it.
+   Review differences before confirming an older draft. It replaces the whole item.
+7. **Publish to local site** and refresh the public page. Use **Undo last publication**
+   immediately on the dashboard or **Version history** later. Old published
+   documents may remain reachable by direct URL. After a template warning,
+   stop editing that page and restore its previous source before reconciling data.
+
+## Review checkpoint
+
+Follow-up to e874fb1. Use synthetic data to check the seven tasks above.
+The original artwork remains in committee/club-logo.png. The public and desk
+headers now serve a 288px derivative. Newsletter and document links use text.
+The shared details form targets the original markup. Independently check
+overlap with previously published prose edits, old event dates, simultaneous
+drafts, preview fidelity, and the 25 MB boundary. No production approval.
 
 ## Technical handover
 

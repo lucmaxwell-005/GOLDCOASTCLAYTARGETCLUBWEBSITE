@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}<section class="panel"><h1>A newer edit was saved</h1>
+<p>Nothing was overwritten. Go back to copy your work before reopening the latest version. For a PDF, keep your local file.</p>
+{% if latest %}<a target="_blank" href="/committee/review/{{ latest.pk }}/">Review the latest version in a new tab</a>{% endif %}
+<a href="/committee/">Club updates</a></section>{% endblock %}

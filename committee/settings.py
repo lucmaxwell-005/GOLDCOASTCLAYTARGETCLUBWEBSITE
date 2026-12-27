@@ -34,6 +34,7 @@ TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
                   "django.contrib.messages.context_processors.messages"]}}]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": DATA / "club.sqlite3",
                          "OPTIONS": {"transaction_mode": "IMMEDIATE", "timeout": 10}}}
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 2500
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 TIME_ZONE = "Australia/Brisbane"
 LOGIN_URL = "/committee/login/"

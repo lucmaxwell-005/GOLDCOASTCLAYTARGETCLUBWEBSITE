@@ -12,5 +12,7 @@ class Revision(models.Model):
     live = models.BooleanField(default=False)
     withdrawn = models.BooleanField(default=False)
 
+    issue_month = models.CharField(max_length=7, blank=True)
+    publisher = models.CharField(max_length=150, blank=True)
     class Meta:
         ordering = ["-pk"]

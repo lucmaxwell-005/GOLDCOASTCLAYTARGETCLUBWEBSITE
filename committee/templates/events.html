@@ -1,0 +1,6 @@
+<p>Open a row to edit it. Dates are sorted when you save. Tick Delete to remove an event.</p>
+{{ structured.management_form }}{{ structured.non_form_errors }}
+<div class="actions"><button type="button" id="add">Add event</button><button type="button" id="copy">Copy a year</button></div>
+<template id="empty">{% include "row.html" with event=structured.empty_form %}</template>
+<label>Find events<input type="search" id="filter" placeholder="2024-02, date or event name"></label><div class="events">{% for event in structured %}{% include "row.html" %}{% endfor %}</div>
+<script src="/committee/events.js" defer></script>
