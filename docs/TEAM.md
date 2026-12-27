@@ -1,6 +1,10 @@
 # GCCTC preservation team brief
 
-Baseline B = 6e597cce753edcb20fab8fa33e8f16710ddeeadf on codex/preservation-verification.
+Independently reviewed reference candidate: c65c4834c9be03ecacdd4ee84fc70a2a649d6d86.
+See the [P2-02 handover](HANDOVER.md) for acceptance evidence and outstanding work.
+Use this exact commit for comparisons. Later documentation commits move the branch tip.
+
+Original takeover baseline B = 6e597cce753edcb20fab8fa33e8f16710ddeeadf on codex/preservation-verification.
 Repository https://github.com/lucmaxwell-005/GOLDCOASTCLAYTARGETCLUBWEBSITE
 
 Preserve the authorised public copy, including wording, layout, routes, downloads,

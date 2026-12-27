@@ -11,10 +11,10 @@ Claude returns findings separately to avoid simultaneous edits.
 | P0-04 | Claude accepted | 0001b05 | Compare viewer on/off with ordinary preview, verify unchanged geometry and links, flag obscured or mislabelled media |
 | P1-01 | ChatGPT complete | B | Check all ten PDF routes, MIME types, signatures, manifest hashes and internal links. Report per-file exceptions without editing originals |
 | P1-02 | Claude complete, F5 closed | 0001b05 | Check search, legacy notice, mobile menu, carousel, audio and share destinations without sending data. Report each outcome and distinguish third-party failures |
-| P1-03 | ChatGPT F1 and F5 closed | Confirmed defect from reports | One focused fix per commit with regression coverage. Edit scripts/prepare.py or recovery-client.js first, rebuild site/ and review only expected output. Leave archive intact |
-| P1-04 | Claude accepted F1 and F5 | Exact candidate and diff | Reproduce original issue and confirm fix on both widths, rerun tests/build/check in disposable checkout and explain any changed totals. Lead records acceptance or reopens |
+| P1-03 | ChatGPT F1, F2, F5 and F6 closed | Confirmed defect from reports | One focused fix per commit with regression coverage. Edit scripts/prepare.py or recovery-client.js first, rebuild site/ and review only expected output. Leave archive intact |
+| P1-04 | Claude accepted F1, F2, F5 and F6 | Exact candidate and diff | Reproduce original issue and confirm fix on both widths, rerun tests/build/check in disposable checkout and explain any changed totals. Lead records acceptance or reopens |
 | P2-01 | ChatGPT blocked on evidence | Authorised additional source | Reconcile dated pages or missing documents with provenance and hashes. Claude checks every proposed substitution before acceptance |
-| P2-02 | ChatGPT outstanding | QA reports and resolved findings | Final handover identifies candidate SHA, changed paths, results, unresolved limits and approval needed. No merge or release |
+| P2-02 | ChatGPT complete, see [handover](HANDOVER.md) | QA reports and resolved findings | Final handover identifies candidate SHA, changed paths, results, unresolved limits and approval needed. No merge or release |
 
 One writer per path. ChatGPT owns scripts, generated site, tests and shared docs.
 Claude owns independent evidence and may propose patches separately only after assignment.
@@ -29,5 +29,6 @@ History. No missing photographs reported. See VALIDATION.md for integration resu
 Claude accepted P0-04 and P1-02 and verified F1 at 0001b05. Claude independently
 accepted F5 at b252cb5d23d82ce2524b9215ae2e5ff27aea9143. See VALIDATION.md.
 F2 closed by Claude at 7bb71b9. F3 complete, keep both SDKs. F4 unchanged.
-F6 Contact-only CSS passed live checks. Claude to review the candidate against
-7bb71b9. Defer the 768px column limit to a separate redesign brief.
+Claude accepted F6 and passed the preservation assessment at c65c483.
+Defer the 768px column limit to a separate redesign brief. P2-01 remains
+conditional on an authorised source. Compare privately before proposing edits.

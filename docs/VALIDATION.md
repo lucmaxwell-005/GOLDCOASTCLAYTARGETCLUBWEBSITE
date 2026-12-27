@@ -17,7 +17,11 @@ At 768px, two rebuilt Contact loads requested 137px but received 180px.
 The 43px excess remains clipped. A different footer layout requires a
 separate brief. Historical rendering and resize without reload remain unknown.
 Rebuild changed only site/contact/index.html. Eight tests passed and 4,553
-checks returned zero errors and ten known warnings. Independent review pending.
+checks returned zero errors and ten known warnings. Claude independently accepted F6 at
+c65c4834c9be03ecacdd4ee84fc70a2a649d6d86. With Facebook blocked, Contact
+matched the prior commit at 1280, 768, 390 and 320px with scripts on and off.
+Claude confirmed the corrected request separately. Only ChatGPT observed the
+finished live card inside the rebuilt page. See [final assessment](HANDOVER.md).
 
 # F2 and F3 follow-up
 
