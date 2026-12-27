@@ -8,8 +8,13 @@ from html.parser import HTMLParser
 from recover import ROOT,SITE,ARCHIVE,BASE,Discovery,CSS_URL,ASSET_EXT,internal,normal
 
 class Origins(HTMLParser):
-    def __init__(self):super().__init__();self.remaining=[]
+    def __init__(self):super().__init__();self.remaining=[];self.map_styles=[]
     def handle_starttag(self,tag,attrs):
+        attributes = dict(attrs)
+        if 'gcctc-preserved-map' in (attributes.get('class') or '').split():
+            declarations = (attributes.get('style') or '').split(';')
+            self.map_styles.append({k.strip(): v.strip() for k, _, v in
+                                    (d.partition(':') for d in declarations)})
         for k,v in attrs:
             if k in ('href','src','srcset','data-src','data-srcset') and v:
                 for u in re.findall(r'https?://[^\s,]+',v):
@@ -72,6 +77,11 @@ def main():
         if route.endswith('index.html'):route=route[:-10]
         text=path.read_text(encoding='utf-8');p=Discovery(urljoin(BASE,route));p.feed(text)
         origins=Origins();origins.feed(text)
+        if route == '/contact/':
+            checks += 1
+            expected = {'width':'50%', 'margin-left':'25%', 'height':'250px', 'box-sizing':'border-box'}
+            if len(origins.map_styles) != 1 or not expected.items() <= origins.map_styles[0].items():
+                errors.append('Contact map fallback must retain the centred half-width, 250px archived layout')
         errors.extend(f'{route}: origin-dependent asset or link {u}' for u in origins.remaining)
         for u in p.assets | p.links:
             if internal(u):

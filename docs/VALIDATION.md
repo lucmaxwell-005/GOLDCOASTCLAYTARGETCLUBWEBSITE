@@ -1,3 +1,23 @@
+# Contact correction and PDF audit — 27 December 2026
+
+Claude reported P0-03 pass with findings against
+6e597cce753edcb20fab8fa33e8f16710ddeeadf. The archived Contact stylesheet sets
+50% width and 25% left margin on the map class removed by the fallback.
+The generator now applies those dimensions directly, preserving the 250px
+height, link text and destination without invoking the theme map script.
+
+The new verifier check failed on the old output and passed after rebuilding.
+4,553 checks, zero errors, ten unchanged warnings and eight passing unit tests.
+Chrome with external traffic blocked measured x=320, 640 x 250 at 1280 x 900
+and x=97.5, 195 x 250 at 390 x 844. Toggling viewer guides kept the box fixed.
+Link text wrapped within the mobile box. No horizontal page overflow.
+Independent review of the correction is pending.
+
+All ten local PDF routes returned HTTP 200, application/pdf and PDF signatures.
+Response SHA-256 values matched inventory.json. All five distinct direct PDF
+links in generated HTML resolved. The other five historical files remain at
+their preserved paths. This checks delivery and integrity, not document content.
+
 # Codex verification — 9 December 2026
 
 See [PRESERVATION_REVIEW.md](PRESERVATION_REVIEW.md) for the independent review

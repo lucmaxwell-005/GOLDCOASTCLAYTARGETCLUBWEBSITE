@@ -29,8 +29,8 @@ Start on Contact and scroll to the map. Toggle placeholders without moving the p
 Teal guides measure rendered images. Brown identifies the map fallback or an image
 that failed to load. The latter can be temporary. Zero-size failures are counted
 without inventing dimensions. Use the menu or internal links to compare more pages.
-The archived map specifies height 250px. Desktop and mobile checks measured 1280 x 250
-and 390 x 250. Home carousel guides measured 1280 x 538 and 390 x 164.
+The archived map specifies height 250px. The initial fallback incorrectly filled the page. After F1 the centred box
+measures 640 x 250 on desktop and 195 x 250 on mobile. Home carousel guides measured 1280 x 538 and 390 x 164.
 These are CSS pixels in the recovered copy. Overlays approximate visible rectangles
 during transitions or clipping. They do not establish parity with the live original.
 The viewer does not block external requests. Use local-only network filtering during QA.

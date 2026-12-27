@@ -94,7 +94,8 @@ def main():
             def map_fallback(match):
                 anchor=match.group(2)
                 anchor=re.sub(r'\sclass=[\"\'][^\"\']*[\"\']','',anchor,count=1)
-                return '<div class="gcctc-preserved-map" style="height:250px;display:flex;align-items:center;justify-content:center;text-align:center;background:#f8f8f8;padding:20px;">'+anchor+'</div>'
+                # Match the archived Contact CSS without activating the theme's map loader.
+                return '<div class="gcctc-preserved-map" style="width:50%;margin-left:25%;height:250px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;background:#f8f8f8;padding:20px;">'+anchor+'</div>'
             txt=re.sub(r'(<div\b[^>]*class=[\"\'][^\"\']*avia-google-map-container[^>]*>)(<a\b.*?</a>)(</div>)',map_fallback,txt,flags=re.S|re.I)
             txt=re.sub(r'<a\b[^>]*href=[\"\'][^\"\']*icwp-wpsf[^\"\']*[\"\'][^>]*>.*?</a>','',txt,flags=re.S|re.I)
             txt=re.sub(r'<link\b[^>]*(?:api\.w\.org|wp-json|xmlrpc\.php)[^>]*>','',txt,flags=re.I)
