@@ -11,14 +11,19 @@ content changes reported. Linux rebuilds differed only in line endings on
 N1: the inline map check cannot detect every CSS override. Measure rendered
 geometry when changing the theme or map. N2-N4: see TEAM.md for viewer limits.
 
-F5 follow-up, pending independent review: the recovery client now wraps its
-status paragraph in the theme container. Rebuild and verify with Node present:
+Claude independently accepted F5 on 27 December 2026 at
+b252cb5d23d82ce2524b9215ae2e5ff27aea9143. The recovery client wraps its
+status paragraph in the theme container. Claude found no unintended changes
+from 0001b05 and confirmed the source and generated scripts were identical.
+The independent verification reproduced the local results with Node present,
 4,553 checks, zero errors, ten known warnings and eight passing unit tests.
 Local Chrome with external requests blocked reproduced the old homepage x=0.
-Check /, /contact/ and /history/ with ?page_id=308 and ?p=308. In all 18
-cases the status paragraph aligned with the first footer column (x=50 at
+Both reviews covered /, /contact/ and /history/ with ?page_id=308 and ?p=308.
+In all 18 cases the status paragraph aligned with the first footer column (x=50 at
 1280 and 768, x=29.25 at 390), without horizontal overflow. All nine plain
-route checks had no notice. The missing legacy page itself remains unavailable.
+route checks had no notice. Claude traced a transient one-pixel height change
+to carousel initialization on both commits. Coverage was limited to Chromium
+with external requests blocked. The missing legacy page itself remains unavailable.
 
 # Contact correction and PDF audit — 27 December 2026
 

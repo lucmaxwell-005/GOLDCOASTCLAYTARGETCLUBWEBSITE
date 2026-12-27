@@ -10,9 +10,9 @@ Claude returns findings separately to avoid simultaneous edits.
 | P0-03 | Claude complete, pass with findings | B only | Independent four-page visual report per CLAUDE_HANDOFF.md with reproducible evidence or explicit gaps |
 | P0-04 | Claude accepted | 0001b05 | Compare viewer on/off with ordinary preview, verify unchanged geometry and links, flag obscured or mislabelled media |
 | P1-01 | ChatGPT complete | B | Check all ten PDF routes, MIME types, signatures, manifest hashes and internal links. Report per-file exceptions without editing originals |
-| P1-02 | Claude complete, F5 tracked separately | 0001b05 | Check search, legacy notice, mobile menu, carousel, audio and share destinations without sending data. Report each outcome and distinguish third-party failures |
-| P1-03 | ChatGPT F1 closed, F5 fixed locally | Confirmed defect from reports | One focused fix per commit with regression coverage. Edit scripts/prepare.py or recovery-client.js first, rebuild site/ and review only expected output. Leave archive intact |
-| P1-04 | Claude passed F1, F5 pending | Exact candidate and diff | Reproduce original issue and confirm fix on both widths, rerun tests/build/check in disposable checkout and explain any changed totals. Lead records acceptance or reopens |
+| P1-02 | Claude complete, F5 closed | 0001b05 | Check search, legacy notice, mobile menu, carousel, audio and share destinations without sending data. Report each outcome and distinguish third-party failures |
+| P1-03 | ChatGPT F1 and F5 closed | Confirmed defect from reports | One focused fix per commit with regression coverage. Edit scripts/prepare.py or recovery-client.js first, rebuild site/ and review only expected output. Leave archive intact |
+| P1-04 | Claude accepted F1 and F5 | Exact candidate and diff | Reproduce original issue and confirm fix on both widths, rerun tests/build/check in disposable checkout and explain any changed totals. Lead records acceptance or reopens |
 | P2-01 | ChatGPT blocked on evidence | Authorised additional source | Reconcile dated pages or missing documents with provenance and hashes. Claude checks every proposed substitution before acceptance |
 | P2-02 | ChatGPT outstanding | QA reports and resolved findings | Final handover identifies candidate SHA, changed paths, results, unresolved limits and approval needed. No merge or release |
 
@@ -26,8 +26,8 @@ python -B scripts/verify.py with Node available. Use a disposable copy for build
 
 Claude reviewed B at 1280 x 900 and 390 x 844 on Home, Contact, Newsletter and
 History. No missing photographs reported. See VALIDATION.md for integration results.
-Claude accepted P0-04 and P1-02 and verified F1 at 0001b05. Next independent
-review covers the F5 notice wrapper only. See VALIDATION.md for reproduction.
+Claude accepted P0-04 and P1-02 and verified F1 at 0001b05. Claude independently
+accepted F5 at b252cb5d23d82ce2524b9215ae2e5ff27aea9143. See VALIDATION.md.
 F2 retains the archived words pending approval for a neutral label.
-F3 remains open for a live Facebook check. F4 needs no layout change based on
+F3 awaits Lucas’s approval for a live Facebook check. F4 needs no layout change based on
 offline evidence alone. Do not invent a widget height.
